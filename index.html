@@ -5,41 +5,33 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sandrine Devaradja — Développeuse Logiciel & Web</title>
+  <title>Sandrine Devaradja - Portfolio</title>
 
-  <!-- Google Fonts : Fraunces, Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!-- Bootstrap 5.3 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-  <!-- Font Awesome 6 -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-  <!-- CSS Automne -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
+  <script src="https://kit.fontawesome.com/14273d579a.js" crossorigin="anonymous"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <div class="autumn-glow-top"></div>
-  <div class="autumn-glow-bottom"></div>
-
-  <!-- NAVBAR -->
   <header>
-    <nav class="navbar navbar-expand-md fixed-top navbar-dark navbar-autumn">
+    <nav class="navbar navbar-expand-md fixed-top navbar-dark barre-automne py-3">
       <div class="container">
-        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
-          <span class="autumn-brand-pill">Sandrine</span>
-          <span class="text-uppercase">Devaradja</span>
+        <a class="navbar-brand text-uppercase fw-bold d-flex align-items-center gap-2" href="#">
+          <span class="etiquette-automne py-1 px-2">Sandrine</span>
+          <span>Devaradja</span>
         </a>
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-          aria-controls="navbarNav" aria-expanded="false" aria-label="Menu">
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-          <ul class="navbar-nav align-items-md-center gap-md-4 mt-3 mt-md-0">
+          <ul class="navbar-nav gap-md-3 mt-3 mt-md-0">
             <li class="nav-item">
               <a class="nav-link" href="#presentation">Qui suis-je ?</a>
             </li>
@@ -50,7 +42,7 @@
               <a class="nav-link" href="#portfolio">Portfolio</a>
             </li>
             <li class="nav-item">
-              <a class="btn btn-autumn btn-sm px-3 py-2" href="#contact">Me contacter</a>
+              <a class="nav-link" href="#contact">Contact</a>
             </li>
           </ul>
         </div>
@@ -59,227 +51,256 @@
   </header>
 
   <main>
-    <!-- HERO / PRÉSENTATION -->
-    <section id="presentation" class="hero-autumn">
+    <!-- Présentation -->
+    <section id="presentation" class="hero-cadre-automne">
       <div class="container">
         <div class="row gy-5 align-items-center">
           <div class="col-12 col-lg-7">
-            <div class="autumn-pill mb-3">
-              <span class="leaf-dot"></span>
-              <span>Édition Automne • Disponible en freelance</span>
-            </div>
-            <h1 class="display-5 fw-bold mb-3">
-              Je suis <span class="text-autumn-gradient">Sandrine Devaradja</span>,<br>
-              Développeuse Logiciel Freelance
+            <span class="etiquette-automne mb-3">
+              <i class="bi bi-brightness-high-fill"></i> Développeuse Logiciel Freelance
+            </span>
+            <h1 class="display-5 fw-bold mb-2">
+              Je suis <span class="texte-degrade-automne">Sandrine Devaradja</span>
             </h1>
-            <h2 class="h5 fw-normal mb-4" style="color: #fbbf24;">Bienvenue dans mon univers créatif</h2>
+            <h2 class="h4 fw-normal mb-4" style="color: #f7b955;">Bienvenue dans mon univers créatif</h2>
 
-            <div class="fs-6" style="color: var(--text-warm-muted);">
+            <div style="color: var(--automne-texte-doux);">
               <p>
-                Bonjour ! Je m'appelle <strong style="color: var(--text-cream);">Devaradja Sandrine</strong>.
-                Forte d'une solide formation théorique et pratique, je me suis spécialisée dans le génie logiciel,
-                l'ingénierie des systèmes et l'optimisation de solutions informatiques.
+                Bonjour! Je m'appelle Devaradja Sandrine.
+                Forte d'une solide formation théorique et pratique, je me suis spécialisée dans le génie logiciel, l'ingénierie des systèmes et l'optimisation de solutions informatiques.
               </p>
               <p>
-                Au cours de mon parcours universitaire, j’ai acquis une maîtrise approfondie des langages de programmation,
-                ainsi que des compétences en développement d’applications web et mobiles, gestion de bases de données,
-                et méthodes agiles. J’ai également eu l’opportunité de réaliser divers projets concrets, qui m’ont permis
-                de consolider mes compétences techniques tout en développant un fort esprit d’analyse et de résolution de problèmes.
+                Au cours de mon parcours universitaire, j’ai acquis une maîtrise approfondie des langages de programmation, ainsi que des compétences en développement d’applications web et mobiles, gestion de bases de données, et méthodes agiles. J’ai également eu l’opportunité de réaliser divers projets concrets, qui m’ont permis de consolider mes compétences techniques tout en développant un fort esprit d’analyse et de résolution de problèmes.
               </p>
               <p>
-                En tant que freelance, je suis en mesure de vous proposer des services adaptés à vos besoins, en travaillant
-                avec rigueur, autonomie, et dans le respect des délais. Je m'engage à fournir des solutions sur mesure et
-                de qualité pour contribuer à la réussite de vos projets technologiques.
+                En tant que freelance, je suis en mesure de vous proposer des services adaptés à vos besoins, en travaillant avec rigueur, autonomie, et dans le respect des délais. Je m'engage à fournir des solutions sur mesure et de qualité pour contribuer à la réussite de vos projets technologiques.
               </p>
-              <p class="mb-0" style="color: var(--text-cream);">
+              <p class="mb-0">
                 Je suis à votre disposition pour toute information complémentaire.
               </p>
             </div>
 
-            <div class="d-flex flex-wrap gap-3 mt-4 pt-2">
-              <a href="#expertise" class="btn btn-autumn">
-                <i class="bi bi-sparkles me-2"></i>Mon expertise web
-              </a>
-              <a href="#portfolio" class="btn btn-autumn-outline">
-                <i class="bi bi-folder2-open me-2"></i>Explorer mes projets
-              </a>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#expertise" class="btn bouton-automne">Mon expertise web</a>
+              <a href="#portfolio" class="btn bouton-automne-doux">Voir mes projets</a>
             </div>
           </div>
 
           <div class="col-12 col-lg-5 text-center">
-            <div class="portrait-autumn-card d-inline-block">
-              <img src="images/Pic.png" alt="Sandrine Devaradja">
+            <div class="portrait-organique d-inline-block">
+              <img src="images/Pic.png" alt="Devaradja Sandrine">
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION EXPERTISES -->
-    <section id="expertise" class="py-5">
+    <!-- Expertise (avec onglets pour une lecture claire) -->
+    <section id="expertise" class="py-5 section-chataigne">
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="autumn-pill mb-2">Compétences & Stack</span>
-          <h2 class="display-6 fw-bold mt-2">Mon expertise</h2>
-          <p style="color: var(--text-warm-muted);">Développement d'applications, web et design</p>
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+          <div>
+            <span class="etiquette-automne mb-2">Savoir-faire technique</span>
+            <h2 class="h1 fw-bold mb-1">Mon expertise</h2>
+            <p class="mb-0" style="color: var(--automne-texte-doux);">Développement d'applications, web et design</p>
+          </div>
+
+          <ul class="nav onglets-automne gap-2" id="expertiseTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link active" id="dev-tab" data-bs-toggle="tab" data-bs-target="#tab-dev" type="button" role="tab">
+                Langages (90% / 80%)
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" id="outils-tab" data-bs-toggle="tab" data-bs-target="#tab-outils" type="button" role="tab">
+                Outils, Frameworks & SQL
+              </button>
+            </li>
+          </ul>
         </div>
 
-        <!-- Bloc 1 : Langages -->
-        <div class="row align-items-center gy-4 mb-5">
-          <div class="col-12 col-lg-7">
-            <h3 class="h5 fw-bold mb-3" style="color: #fbbf24;">
-              <i class="bi bi-terminal me-2"></i>Langages & Développement
-            </h3>
-            <div class="d-flex flex-column gap-3">
-              <div class="autumn-skill-row">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="autumn-skill-icon"><i class="fab fa-html5"></i></div>
-                    <span class="fw-bold">HTML5 / CSS</span>
+        <div class="tab-content" id="expertiseTabsContent">
+          <!-- Onglet Développement -->
+          <div class="tab-pane fade show active" id="tab-dev" role="tabpanel">
+            <div class="row align-items-center gy-4">
+              <div class="col-12 col-lg-7">
+                <div class="mb-3 p-3 fiche-automne">
+                  <div class="row align-items-center">
+                    <div class="col-5 col-sm-4">
+                      <div class="d-flex align-items-center">
+                        <i class="fab fa-html5 fa-2x me-3" style="color: #f7b955;"></i>
+                        <p class="fw-bold m-0">HTML5/CSS</p>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="progress barre-automne-progres">
+                        <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
+                      </div>
+                    </div>
                   </div>
-                  <span class="autumn-tag">90%</span>
                 </div>
-                <div class="progress autumn-progress">
-                  <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+
+                <div class="mb-3 p-3 fiche-automne">
+                  <div class="row align-items-center">
+                    <div class="col-5 col-sm-4">
+                      <div class="d-flex align-items-center">
+                        <i class="fab fa-java fa-2x me-3" style="color: #f7b955;"></i>
+                        <p class="fw-bold m-0">Java</p>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="progress barre-automne-progres">
+                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3 p-3 fiche-automne">
+                  <div class="row align-items-center">
+                    <div class="col-5 col-sm-4">
+                      <div class="d-flex align-items-center">
+                        <i class="fas fa-code fa-2x me-3" style="color: #f7b955;"></i>
+                        <p class="fw-bold m-0">C#</p>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="progress barre-automne-progres">
+                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3 p-3 fiche-automne">
+                  <div class="row align-items-center">
+                    <div class="col-5 col-sm-4">
+                      <div class="d-flex align-items-center">
+                        <i class="fab fa-php fa-2x me-3" style="color: #f7b955;"></i>
+                        <p class="fw-bold m-0">PHP</p>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="progress barre-automne-progres">
+                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="mb-3 p-3 fiche-automne">
+                  <div class="row align-items-center">
+                    <div class="col-5 col-sm-4">
+                      <div class="d-flex align-items-center">
+                        <i class="fab fa-python fa-2x me-3" style="color: #f7b955;"></i>
+                        <p class="fw-bold m-0">PYTHON</p>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="progress barre-automne-progres">
+                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div class="autumn-skill-row">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="autumn-skill-icon"><i class="fab fa-java"></i></div>
-                    <span class="fw-bold">Java</span>
-                  </div>
-                  <span class="autumn-tag">80%</span>
-                </div>
-                <div class="progress autumn-progress">
-                  <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
-
-              <div class="autumn-skill-row">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="autumn-skill-icon"><i class="fas fa-code"></i></div>
-                    <span class="fw-bold">C#</span>
-                  </div>
-                  <span class="autumn-tag">80%</span>
-                </div>
-                <div class="progress autumn-progress">
-                  <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
-
-              <div class="autumn-skill-row">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="autumn-skill-icon"><i class="fab fa-php"></i></div>
-                    <span class="fw-bold">PHP</span>
-                  </div>
-                  <span class="autumn-tag">80%</span>
-                </div>
-                <div class="progress autumn-progress">
-                  <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
-
-              <div class="autumn-skill-row">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="autumn-skill-icon"><i class="fab fa-python"></i></div>
-                    <span class="fw-bold">Python</span>
-                  </div>
-                  <span class="autumn-tag">80%</span>
-                </div>
-                <div class="progress autumn-progress">
-                  <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+              <div class="col-12 col-lg-5">
+                <div class="fiche-automne p-2">
+                  <img src="images/code.jpg" alt="écran montrant du code php" class="img-fluid rounded-3">
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="col-12 col-lg-5">
-            <div class="autumn-photo-box">
-              <img src="images/code.jpg" alt="Écran montrant du code">
-            </div>
-          </div>
-        </div>
-
-        <!-- Bloc 2 : Outils, Frameworks & SQL -->
-        <div class="row align-items-center gy-4 mt-2">
-          <div class="col-12 col-lg-5 order-last order-lg-first">
-            <div class="autumn-photo-box">
-              <img src="images/design.jpg" alt="Écran montrant des designs">
-            </div>
-          </div>
-
-          <div class="col-12 col-lg-7">
-            <h3 class="h5 fw-bold mb-3" style="color: #fbbf24;">
-              <i class="bi bi-layers me-2"></i>Frameworks, Outils & Bases de données
-            </h3>
-            <div class="d-flex flex-column gap-3">
-              <div class="autumn-skill-row">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="autumn-skill-icon"><i class="fab fa-git-alt"></i></div>
-                    <span class="fw-bold">GitLab / Git Bash</span>
-                  </div>
-                  <span class="autumn-tag">80%</span>
-                </div>
-                <div class="progress autumn-progress">
-                  <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+          <!-- Onglet Design & Outils -->
+          <div class="tab-pane fade" id="tab-outils" role="tabpanel">
+            <div class="row align-items-center gy-4">
+              <div class="col-12 col-lg-5">
+                <div class="fiche-automne p-2">
+                  <img src="images/design.jpg" alt="écran montrant des designs" class="img-fluid rounded-3">
                 </div>
               </div>
 
-              <div class="autumn-skill-row">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="autumn-skill-icon"><i class="fab fa-font-awesome"></i></div>
-                    <span class="fw-bold">Font Awesome</span>
+              <div class="col-12 col-lg-7">
+                <div class="mb-3 p-3 fiche-automne">
+                  <div class="row align-items-center">
+                    <div class="col-5 col-sm-4">
+                      <div class="d-flex align-items-center">
+                        <i class="fab fa-git fa-2x me-3" style="color: #f7b955;"></i>
+                        <p class="fw-bold m-0">GITLAB/ GIT BASH</p>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="progress barre-automne-progres">
+                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
+                      </div>
+                    </div>
                   </div>
-                  <span class="autumn-tag">100%</span>
                 </div>
-                <div class="progress autumn-progress">
-                  <div class="progress-bar" role="progressbar" style="width: 100%;" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
 
-              <div class="autumn-skill-row">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="autumn-skill-icon"><i class="fab fa-bootstrap"></i></div>
-                    <span class="fw-bold">Bootstrap</span>
+                <div class="mb-3 p-3 fiche-automne">
+                  <div class="row align-items-center">
+                    <div class="col-5 col-sm-4">
+                      <div class="d-flex align-items-center">
+                        <i class="fab fa-font-awesome fa-2x me-3" style="color: #f7b955;"></i>
+                        <p class="fw-bold m-0">FONT AWESOME</p>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="progress barre-automne-progres" data-bs-toggle="tooltip" title="100%">
+                        <div class="progress-bar w-100" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">100%</div>
+                      </div>
+                    </div>
                   </div>
-                  <span class="autumn-tag">80%</span>
                 </div>
-                <div class="progress autumn-progress">
-                  <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
 
-              <div class="autumn-skill-row">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="autumn-skill-icon"><i class="fab fa-laravel"></i></div>
-                    <span class="fw-bold">Laravel</span>
+                <div class="mb-3 p-3 fiche-automne">
+                  <div class="row align-items-center">
+                    <div class="col-5 col-sm-4">
+                      <div class="d-flex align-items-center">
+                        <i class="fab fa-bootstrap fa-2x me-3" style="color: #f7b955;"></i>
+                        <p class="fw-bold m-0">Bootstrap</p>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="progress barre-automne-progres">
+                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
+                      </div>
+                    </div>
                   </div>
-                  <span class="autumn-tag">80%</span>
                 </div>
-                <div class="progress autumn-progress">
-                  <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-              </div>
 
-              <div class="autumn-skill-row">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <div class="d-flex align-items-center gap-3">
-                    <div class="autumn-skill-icon"><i class="fas fa-database"></i></div>
-                    <span class="fw-bold">SQL</span>
+                <div class="mb-3 p-3 fiche-automne">
+                  <div class="row align-items-center">
+                    <div class="col-5 col-sm-4">
+                      <div class="d-flex align-items-center">
+                        <i class="fab fa-laravel fa-2x me-3" style="color: #f7b955;"></i>
+                        <p class="fw-bold m-0">LARAVEL</p>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="progress barre-automne-progres">
+                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
+                      </div>
+                    </div>
                   </div>
-                  <span class="autumn-tag">90%</span>
                 </div>
-                <div class="progress autumn-progress">
-                  <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+
+                <div class="mb-3 p-3 fiche-automne">
+                  <div class="row align-items-center">
+                    <div class="col-5 col-sm-4">
+                      <div class="d-flex align-items-center">
+                        <i class="fas fa-database fa-2x me-3" style="color: #f7b955;"></i>
+                        <p class="fw-bold m-0">SQL</p>
+                      </div>
+                    </div>
+                    <div class="col">
+                      <div class="progress barre-automne-progres">
+                        <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -288,99 +309,231 @@
       </div>
     </section>
 
-    <!-- SECTION PORTFOLIO -->
+    <!-- Portfolio -->
     <section id="portfolio" class="py-5">
       <div class="container">
-        <div class="text-center mb-5">
-          <span class="autumn-pill mb-2">Réalisations</span>
-          <h2 class="display-6 fw-bold mt-2">Mon portfolio</h2>
-          <p style="color: var(--text-warm-muted);">Cliquez sur un projet puis sur ses captures pour les agrandir</p>
-        </div>
+        <span class="etiquette-automne mb-2">Réalisations</span>
+        <h2 class="h1 fw-bold mb-1">Mon portfolio</h2>
+        <p class="mb-4" style="color: var(--automne-texte-doux);">Projets — cliquez sur « En savoir plus », puis cliquez sur chaque image pour l'agrandir</p>
 
         <div class="row g-4">
-          <!-- PROJET 1 -->
+          <!-- Projet 1 -->
           <div class="col-12 col-sm-6 col-lg-3">
-            <div class="autumn-card autumn-project-card">
-              <div class="autumn-project-thumb">
-                <img src="images/xpilab.png" alt="Projet Stage 1 Xpilab">
+            <div class="fiche-automne d-flex flex-column h-100">
+              <div class="bandeau-projet">
+                <img src="images/xpilab.png" alt="Projet Stage 1">
               </div>
               <div class="p-4 d-flex flex-column flex-grow-1">
-                <span class="font-mono-tag small mb-1" style="color: #fbbf24;">Stage 1 • Xpilab</span>
-                <h5 class="fw-bold mb-2">Projet Stage 1</h5>
-                <p class="small mb-3" style="color: var(--text-warm-muted);">Réalisation d'un site vitrine responsive pour l'agence digitale Xpilab.</p>
-                <div class="d-flex flex-wrap gap-1 mb-4">
-                  <span class="autumn-tag">HTML5/CSS</span>
-                  <span class="autumn-tag">Bootstrap</span>
-                  <span class="autumn-tag">GitLab</span>
+                <h5 class="fw-bold mb-1">Projet Stage 1</h5>
+                <p class="small mb-4" style="color: var(--automne-texte-doux);">Réalisation d'un site vitrine</p>
+                <button type="button" class="btn bouton-automne mt-auto w-100" data-bs-toggle="offcanvas" data-bs-target="#infoProjet1"
+                  aria-controls="infoProjet1">En savoir plus</button>
+              </div>
+            </div>
+
+            <div class="offcanvas offcanvas-end w-100" tabindex="-1" id="infoProjet1" aria-labelledby="titelProjet1" style="max-width: 960px;">
+              <div class="offcanvas-header border-bottom" style="border-color: var(--automne-bord) !important;">
+                <h5 class="offcanvas-title fw-bold" id="titelProjet1">Stage 1</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-body p-4">
+                <h3 class="mb-3" style="color: #f7b955;">Stage chez Xpilab : agence digitale</h3>
+                <p style="color: var(--automne-texte-doux);">
+                  (entreprise individuelle) J'ai dans le cadre de ma formation effectué deux stages. Ces 2 stages ont été réalisé au même endroit,chez Xpilab situé à Brunoy , dans une agence digitale dont les activités peincipale étaient, le développement web, Stratégie marketing & Communication digitale , création de contenu our les petites et moyennes entreprises (PME) françaises, ainsi que les associations désirant faire la transition numérique.
+                </p>
+                <p style="color: var(--automne-texte-doux);">
+                  Mon projet lors de ce premier stage était de développer un site vitrine responsive : cad qui consiste à rendre un site web accessible et adaptable à tous les devices : tablettes, smartphones, ... pour cela j'ai utilisé le langage html/css puis j'ai dû faire de la veille sur les différentes technologies à utilisées, notemment: bootstrap(est un framework CSS qui organise et gère la mise en page d'un site web) , les media queries(il est utilisé pour modifier l'affichage d'une page web selon la hauteur et la largeur de l'écran utilisé )et les breakpoint: (Un breakpoint (ou point de rupture) se réfère à la taille imposée par la fenêtre de rendu du navigateur qui fera varier proportionnellement le rendu visuel du site web affiché. Par exemple sur un PC moderne, vous aurez une zone d affichage du navigateur de 1 400 pixels de large.). J'ai dû cherché une fonctionnalité, qui devait rendre plus agréable la présentation des sites démos aux client. Pour cela j'ai choisi d'intégrer une fonctionnalité qui permet de scroller le site demo par le client.
+                </p>
+
+                <div class="ratio ratio-16x9 my-4 rounded-3 overflow-hidden">
+                  <iframe src="https://youtube.com/embed/9ZwYZ9OzBns" title="video site demo" allowfullscreen></iframe>
                 </div>
-                <button type="button" class="btn btn-autumn-outline w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#modalProjet1">
-                  En savoir plus <i class="bi bi-arrow-up-right ms-1"></i>
-                </button>
+
+                <p style="color: var(--automne-texte-doux);">J'ai commencé mon stage, en faisant d'abord de la veille sur Gitlab:</p>
+                <ul style="color: var(--automne-texte-doux);">
+                  <li>Fonctionnement de base de Git : Comprendre les concepts fondamentaux de Git, tels que les dépôts (repositories), les commits, les branches, les fusions (merges), etc.</li>
+                  <li>Installation et configuration de Git : Apprendre à installer Git sur votre système et à le configurer selon vos besoins, notamment en configurant votre nom d'utilisateur, votre adresse e-mail, etc.</li>
+                  <li>Utilisation de Git en ligne de commande : Se familiariser avec les commandes Git les plus couramment utilisées, telles que git init, git clone, git add, git commit, git push, git pull, git merge, etc.</li>
+                  <li>Gestion des branches : Comprendre l'importance des branches dans Git et comment les utiliser efficacement pour travailler sur des fonctionnalités isolées, des correctifs de bogues, etc.</li>
+                  <li>J'ai également utilisé la plateforme Notion , c'est un espace de travail , une plateforme qui permet d'organiser les tâches à faire au quotidien pour les différents membres d'une équipe, c'est comme une sorte de checklist des tâches de tous les jours,et ça permet aussi de partager des notes et tout type de documents.(un carte par membre, ils retrouvent les tâches à faires de chaque jour et check les tâches réaliser au fur et à mesure de l'accomplissement).Permet d'avoir une meilleur organisation et gestion du temps.</li>
+                </ul>
+
+                <div class="row g-3 mt-3">
+                  <div class="col-12 col-md-6">
+                    <div class="carte-capture">
+                      <img src="images/git1.png" alt="git1">
+                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="carte-capture">
+                      <img src="images/git2.png" alt="git2">
+                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <div class="carte-capture">
+                      <img src="images/28ec04.png" alt="Notion">
+                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <div class="carte-capture">
+                      <img src="images/ap1_ 9.png" alt="serveur 1">
+                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <div class="carte-capture">
+                      <img src="images/ap1_10.png" alt="serveur 2">
+                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- PROJET 2 -->
+          <!-- Projet 2 -->
           <div class="col-12 col-sm-6 col-lg-3">
-            <div class="autumn-card autumn-project-card">
-              <div class="autumn-project-thumb">
-                <img src="images/xpilab.png" alt="Projet Stage 2 Xpilab">
+            <div class="fiche-automne d-flex flex-column h-100">
+              <div class="bandeau-projet">
+                <img src="images/xpilab.png" alt="Projet Stage 2">
               </div>
               <div class="p-4 d-flex flex-column flex-grow-1">
-                <span class="font-mono-tag small mb-1" style="color: #fbbf24;">Stage 2 • Xpilab</span>
-                <h5 class="fw-bold mb-2">Projet Stage 2</h5>
-                <p class="small mb-3" style="color: var(--text-warm-muted);">Réalisation d'une application de gestion de taux d'intérêt immobilier.</p>
-                <div class="d-flex flex-wrap gap-1 mb-4">
-                  <span class="autumn-tag">Application</span>
-                  <span class="autumn-tag">Taux Immo</span>
+                <h5 class="fw-bold mb-1">Projet Stage 2</h5>
+                <p class="small mb-4" style="color: var(--automne-texte-doux);">Réalisation d'une application de gestion de taux d'intérêt immobilier</p>
+                <button type="button" class="btn bouton-automne mt-auto w-100" data-bs-toggle="offcanvas" data-bs-target="#infoProjet2"
+                  aria-controls="infoProjet2">En savoir plus</button>
+              </div>
+            </div>
+
+            <div class="offcanvas offcanvas-end w-100" tabindex="-1" id="infoProjet2" aria-labelledby="titelProjet2" style="max-width: 960px;">
+              <div class="offcanvas-header border-bottom" style="border-color: var(--automne-bord) !important;">
+                <h5 class="offcanvas-title fw-bold" id="titelProjet2">Stage 2</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-body p-4">
+                <h3 class="mb-3" style="color: #f7b955;">Stage chez Xpilab : agence digitale</h3>
+                <p style="color: var(--automne-texte-doux);">
+                  (entreprise individuelle) J'ai dans le cadre de ma formation effectué deux stages. Ces 2 stages ont été réalisé au même endroit,chez Xpilab situé à Brunoy , dans une agence digitale dont les activités peincipale étaient, le développement web, Stratégie marketing & Communication digitale , création de contenu our les petites et moyennes entreprises (PME) françaises, ainsi que les associations désirant faire la transition numérique.
+                </p>
+
+                <div class="row g-3 my-3">
+                  <div class="col-12 col-md-6">
+                    <div class="carte-capture">
+                      <img src="images/stage2_1.png" alt="stage2_1">
+                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="carte-capture">
+                      <img src="images/a21.png" alt="a21">
+                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                    </div>
+                  </div>
                 </div>
-                <button type="button" class="btn btn-autumn-outline w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#modalProjet2">
-                  En savoir plus <i class="bi bi-arrow-up-right ms-1"></i>
-                </button>
+
+                <div class="text-center my-4">
+                  <h4 style="color: #f7b955;">Voici l'application en vidéo</h4>
+                  <div class="ratio ratio-16x9 mt-2 rounded-3 overflow-hidden">
+                    <iframe src="https://youtube.com/embed/XagQPgUHlHM" title="video site demo" allowfullscreen></iframe>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- PROJET 3 -->
+          <!-- Projet 3 -->
           <div class="col-12 col-sm-6 col-lg-3">
-            <div class="autumn-card autumn-project-card">
-              <div class="autumn-project-thumb">
+            <div class="fiche-automne d-flex flex-column h-100">
+              <div class="bandeau-projet">
                 <img src="images/gsb.png" alt="AP 1 GSB Frais">
               </div>
               <div class="p-4 d-flex flex-column flex-grow-1">
-                <span class="font-mono-tag small mb-1" style="color: #fbbf24;">Atelier Pro 1</span>
-                <h5 class="fw-bold mb-2">AP 1 — GSB Frais</h5>
-                <p class="small mb-3" style="color: var(--text-warm-muted);">Gestion des frais professionnels pour le laboratoire GSB.</p>
-                <div class="d-flex flex-wrap gap-1 mb-4">
-                  <span class="autumn-tag">GSB</span>
-                  <span class="autumn-tag">Frais</span>
-                  <span class="autumn-tag">SQL</span>
+                <h5 class="fw-bold mb-1">AP 1</h5>
+                <p class="small mb-4" style="color: var(--automne-texte-doux);">GSB Frais</p>
+                <button type="button" class="btn bouton-automne mt-auto w-100" data-bs-toggle="offcanvas" data-bs-target="#infoProjet3"
+                  aria-controls="infoProjet3">En savoir plus</button>
+              </div>
+            </div>
+
+            <div class="offcanvas offcanvas-end w-100" tabindex="-1" id="infoProjet3" aria-labelledby="titelProjet3" style="max-width: 960px;">
+              <div class="offcanvas-header border-bottom" style="border-color: var(--automne-bord) !important;">
+                <h5 class="offcanvas-title fw-bold" id="titelProjet3">AP 1</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-body p-4">
+                <div class="mb-3">
+                  <div class="carte-capture">
+                    <img src="images/ap1.jpg" alt="ap1">
+                    <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                  </div>
                 </div>
-                <button type="button" class="btn btn-autumn-outline w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#modalProjet3">
-                  En savoir plus <i class="bi bi-arrow-up-right ms-1"></i>
-                </button>
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <div class="carte-capture">
+                      <img src="images/AP_1.png" alt="AP_1">
+                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="carte-capture">
+                      <img src="images/AP_2.png" alt="AP_2">
+                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="carte-capture">
+                      <img src="images/AP_3.png" alt="AP_3">
+                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="carte-capture">
+                      <img src="images/AP_4.png" alt="AP_4">
+                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- PROJET 4 -->
+          <!-- Projet 4 -->
           <div class="col-12 col-sm-6 col-lg-3">
-            <div class="autumn-card autumn-project-card">
-              <div class="autumn-project-thumb">
+            <div class="fiche-automne d-flex flex-column h-100">
+              <div class="bandeau-projet">
                 <img src="images/gsb.png" alt="AP 2 GSB C# WPF">
               </div>
               <div class="p-4 d-flex flex-column flex-grow-1">
-                <span class="font-mono-tag small mb-1" style="color: #fbbf24;">Atelier Pro 2</span>
-                <h5 class="fw-bold mb-2">AP 2 — GSB C# WPF</h5>
-                <p class="small mb-3" style="color: var(--text-warm-muted);">Application logicielle développée en C# WPF pour GSB.</p>
-                <div class="d-flex flex-wrap gap-1 mb-4">
-                  <span class="autumn-tag">C#</span>
-                  <span class="autumn-tag">WPF</span>
-                  <span class="autumn-tag">GSB</span>
+                <h5 class="fw-bold mb-1">AP 2</h5>
+                <p class="small mb-4" style="color: var(--automne-texte-doux);">GSB C# WPF</p>
+                <button type="button" class="btn bouton-automne mt-auto w-100" data-bs-toggle="offcanvas" data-bs-target="#infoProjet4"
+                  aria-controls="infoProjet4">En savoir plus</button>
+              </div>
+            </div>
+
+            <div class="offcanvas offcanvas-end w-100" tabindex="-1" id="infoProjet4" aria-labelledby="titelProjet4" style="max-width: 960px;">
+              <div class="offcanvas-header border-bottom" style="border-color: var(--automne-bord) !important;">
+                <h5 class="offcanvas-title fw-bold" id="titelProjet4">AP 2</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+              </div>
+              <div class="offcanvas-body p-4">
+                <div class="d-flex flex-column gap-3">
+                  <div class="carte-capture">
+                    <img src="images/ap2_0.jpg" alt="ap2_0">
+                    <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                  </div>
+                  <div class="carte-capture">
+                    <img src="images/ap2_1.png" alt="ap2_1">
+                    <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                  </div>
+                  <div class="carte-capture">
+                    <img src="images/AP2_2.png" alt="AP2_2">
+                    <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+                  </div>
                 </div>
-                <button type="button" class="btn btn-autumn-outline w-100 mt-auto" data-bs-toggle="modal" data-bs-target="#modalProjet4">
-                  En savoir plus <i class="bi bi-arrow-up-right ms-1"></i>
-                </button>
               </div>
             </div>
           </div>
@@ -388,339 +541,72 @@
       </div>
     </section>
 
-    <!-- SECTION CONTACT -->
-    <section id="contact" class="py-5">
+    <!-- Contact -->
+    <section id="contact" class="py-5 section-chataigne">
       <div class="container">
-        <div class="row justify-content-center">
-          <div class="col-12 col-lg-8">
-            <div class="autumn-card p-4 p-md-5">
-              <div class="text-center mb-4">
-                <span class="autumn-pill mb-2">Contact</span>
-                <h2 class="h3 fw-bold mt-2">Discutons de votre projet</h2>
-                <p class="small mb-0" style="color: var(--text-warm-muted);">
-                  Une question, un besoin freelance ou une opportunité ? Envoyez-moi un message.
-                </p>
-              </div>
-
-              <form action="mailto:sandrine.devaradja@exemple.fr" method="post" enctype="text/plain">
-                <div class="row g-3">
-                  <div class="col-12 col-md-6">
-                    <label for="nom" class="form-label small" style="color: var(--text-warm-muted);">Nom complet</label>
-                    <input type="text" class="form-control autumn-input" id="nom" name="nom" placeholder="Votre nom" required>
-                  </div>
-                  <div class="col-12 col-md-6">
-                    <label for="email" class="form-label small" style="color: var(--text-warm-muted);">Adresse e-mail</label>
-                    <input type="email" class="form-control autumn-input" id="email" name="email" placeholder="votre@email.com" required>
-                  </div>
-                  <div class="col-12">
-                    <label for="message" class="form-label small" style="color: var(--text-warm-muted);">Votre message</label>
-                    <textarea class="form-control autumn-input" id="message" name="message" rows="4" placeholder="Décrivez votre projet..." required></textarea>
-                  </div>
-                  <div class="col-12 text-end mt-3">
-                    <button type="submit" class="btn btn-autumn px-4">
-                      <i class="bi bi-send me-2"></i>Envoyer le message
-                    </button>
-                  </div>
-                </div>
-              </form>
-            </div>
+        <span class="etiquette-automne mb-2">Contact</span>
+        <h2 class="h1 fw-bold mb-1">Contact</h2>
+        <p class="mb-4" style="color: var(--automne-texte-doux);">Discutons de votre projet</p>
+        <form action="mailto:sandrine.devaradja@exemple.fr" method="post" enctype="text/plain" class="p-4 fiche-automne">
+          <div class="mb-3">
+            <label for="nomContact" class="form-label">Nom</label>
+            <input type="text" class="form-control" id="nomContact" name="nom" placeholder="Votre nom" required>
           </div>
-        </div>
+          <div class="mb-3">
+            <label for="emailContact" class="form-label">Email</label>
+            <input type="email" class="form-control" id="emailContact" name="email" placeholder="votre@email.com" required>
+          </div>
+          <div class="mb-3">
+            <label for="messageContact" class="form-label">Message</label>
+            <textarea class="form-control" id="messageContact" name="message" rows="4" placeholder="Votre message..." required></textarea>
+          </div>
+          <button type="submit" class="btn bouton-automne">Envoyer</button>
+        </form>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
-  <footer class="autumn-footer py-4 mt-5">
-    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-      <div class="d-flex align-items-center gap-2">
-        <span class="autumn-brand-pill">Sandrine</span>
-        <span class="fw-bold text-uppercase">Devaradja</span>
-      </div>
-      <p class="small mb-0" style="color: var(--text-warm-muted);">© 2026 Sandrine Devaradja — Développeuse Logiciel Freelance</p>
-      <div class="d-flex gap-3">
-        <a href="#presentation" class="text-decoration-none small" style="color: var(--text-warm-muted);">Profil</a>
-        <a href="#expertise" class="text-decoration-none small" style="color: var(--text-warm-muted);">Expertises</a>
-        <a href="#portfolio" class="text-decoration-none small" style="color: var(--text-warm-muted);">Portfolio</a>
-      </div>
+  <footer class="py-4 text-center pied-automne">
+    <div class="container">
+      <p class="mb-0">© 2026 Sandrine Devaradja - Portfolio</p>
     </div>
   </footer>
 
-  <!-- ========================================================= -->
-  <!-- MODALES PROJETS (AVEC IMAGES CLIQUABLES AGRANDISSABLES)    -->
-  <!-- ========================================================= -->
-
-  <!-- MODALE PROJET 1 -->
-  <div class="modal fade autumn-modal" id="modalProjet1" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">Stage 1 — Site vitrine responsive (Xpilab)</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
-        </div>
-        <div class="modal-body">
-          <h4 class="h5 fw-bold mb-3" style="color: #fbbf24;">Stage chez Xpilab : agence digitale</h4>
-          <p style="color: var(--text-warm-muted);">
-            (Entreprise individuelle) J'ai, dans le cadre de ma formation, effectué deux stages au même endroit, chez <strong style="color: var(--text-cream);">Xpilab</strong> situé à Brunoy, dans une agence digitale dont les activités principales étaient le développement web, la stratégie marketing & communication digitale, ainsi que la création de contenu pour les petites et moyennes entreprises (PME) françaises et les associations désirant faire la transition numérique.
-          </p>
-          <p style="color: var(--text-warm-muted);">
-            Mon projet lors de ce premier stage était de développer un <strong style="color: var(--text-cream);">site vitrine responsive</strong>, c'est-à-dire rendre un site web accessible et adaptable à tous les appareils (tablettes, smartphones, ordinateurs). Pour cela, j'ai utilisé le langage HTML/CSS puis j'ai effectué une veille sur les technologies à utiliser, notamment : <strong style="color: var(--text-cream);">Bootstrap</strong> (framework CSS qui organise et gère la mise en page), les <strong style="color: var(--text-cream);">media queries</strong> (pour modifier l'affichage selon la hauteur et la largeur de l'écran) et les <strong style="color: var(--text-cream);">breakpoints</strong> (points de rupture selon la taille de la fenêtre du navigateur, par exemple 1 400 px sur un PC moderne). J'ai également intégré une fonctionnalité permettant de faire défiler (scroller) les sites démos pour les clients.
-          </p>
-
-          <div class="ratio ratio-16x9 rounded-4 overflow-hidden my-4" style="border: 1px solid var(--border-autumn);">
-            <iframe src="https://www.youtube.com/embed/9ZwYZ9OzBns" title="Vidéo site démo" allowfullscreen></iframe>
-          </div>
-
-          <h5 class="h6 fw-bold mt-4 mb-3" style="color: #fbbf24;">Veille technique : GitLab, Git & Notion</h5>
-          <ul style="color: var(--text-warm-muted);">
-            <li class="mb-2"><strong style="color: var(--text-cream);">Fonctionnement de base de Git :</strong> compréhension des dépôts (repositories), commits, branches et fusions (merges).</li>
-            <li class="mb-2"><strong style="color: var(--text-cream);">Installation et configuration de Git :</strong> paramétrage du nom d'utilisateur et de l'adresse e-mail.</li>
-            <li class="mb-2"><strong style="color: var(--text-cream);">Utilisation en ligne de commande :</strong> <code>git init</code>, <code>git clone</code>, <code>git add</code>, <code>git commit</code>, <code>git push</code>, <code>git pull</code>, <code>git merge</code>.</li>
-            <li class="mb-2"><strong style="color: var(--text-cream);">Gestion des branches :</strong> travail sur des fonctionnalités isolées et des correctifs.</li>
-            <li class="mb-2"><strong style="color: var(--text-cream);">Organisation avec Notion :</strong> espace de travail collaboratif permettant d'organiser les tâches quotidiennes de l'équipe sous forme de check-lists et de partager des notes et documents.</li>
-          </ul>
-
-          <div class="row g-3 mt-3">
-            <div class="col-12 col-md-6">
-              <div class="clickable-shot">
-                <img src="images/git1.png" alt="Stage 1 — Configuration Git">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-6">
-              <div class="clickable-shot">
-                <img src="images/git2.png" alt="Stage 1 — Commandes Git">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-4">
-              <div class="clickable-shot">
-                <img src="images/28ec04.png" alt="Stage 1 — Organisation Notion">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-4">
-              <div class="clickable-shot">
-                <img src="images/ap1_ 9.png" alt="Stage 1 — Serveur / Aperçu 1">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-4">
-              <div class="clickable-shot">
-                <img src="images/ap1_10.png" alt="Stage 1 — Serveur / Aperçu 2">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE PROJET 2 -->
-  <div class="modal fade autumn-modal" id="modalProjet2" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">Stage 2 — Gestion de taux d'intérêt immobilier (Xpilab)</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
-        </div>
-        <div class="modal-body">
-          <h4 class="h5 fw-bold mb-3" style="color: #fbbf24;">Stage chez Xpilab : agence digitale</h4>
-          <p style="color: var(--text-warm-muted);">
-            (Entreprise individuelle) Réalisé au sein de l'agence digitale <strong style="color: var(--text-cream);">Xpilab</strong> à Brunoy, ce second stage a consisté à concevoir et développer une application de gestion de taux d'intérêt immobilier.
-          </p>
-
-          <div class="row g-3 my-3">
-            <div class="col-12 col-md-6">
-              <div class="clickable-shot">
-                <img src="images/stage2_1.png" alt="Stage 2 — Capture 1">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-6">
-              <div class="clickable-shot">
-                <img src="images/a21.png" alt="Stage 2 — Capture 2">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-          </div>
-
-          <h5 class="h6 fw-bold text-center mt-4 mb-3" style="color: #fbbf24;">Voici l'application en vidéo</h5>
-          <div class="ratio ratio-16x9 rounded-4 overflow-hidden" style="border: 1px solid var(--border-autumn);">
-            <iframe src="https://www.youtube.com/embed/XagQPgUHlHM" title="Vidéo application taux immobilier" allowfullscreen></iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE PROJET 3 -->
-  <div class="modal fade autumn-modal" id="modalProjet3" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">AP 1 — GSB Frais</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row g-3">
-            <div class="col-12">
-              <div class="clickable-shot">
-                <img src="images/ap1.jpg" alt="AP 1 — Présentation GSB Frais">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-6">
-              <div class="clickable-shot">
-                <img src="images/AP_1.png" alt="AP 1 — Capture 1">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-6">
-              <div class="clickable-shot">
-                <img src="images/AP_2.png" alt="AP 1 — Capture 2">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-6">
-              <div class="clickable-shot">
-                <img src="images/AP_3.png" alt="AP 1 — Capture 3">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-6">
-              <div class="clickable-shot">
-                <img src="images/AP_4.png" alt="AP 1 — Capture 4">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODALE PROJET 4 -->
-  <div class="modal fade autumn-modal" id="modalProjet4" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-scrollable">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold">AP 2 — GSB C# WPF</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row g-3">
-            <div class="col-12 col-md-4">
-              <div class="clickable-shot">
-                <img src="images/ap2_0.jpg" alt="AP 2 — Capture 1">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-4">
-              <div class="clickable-shot">
-                <img src="images/ap2_1.png" alt="AP 2 — Capture 2">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-            <div class="col-12 col-md-4">
-              <div class="clickable-shot">
-                <img src="images/AP2_2.png" alt="AP 2 — Capture 3">
-                <div class="zoom-hint"><i class="bi bi-zoom-in"></i> Cliquer pour agrandir</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- VISIONNEUSE D'IMAGE AGRANDIE -->
-  <div class="modal fade autumn-modal" id="autumnLightbox" tabindex="-1" aria-hidden="true">
+  <!-- Modale d'agrandissement au clic sur une capture -->
+  <div class="modal fade" id="modalAgrandirImage" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-xl modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <div>
-            <span id="autumnLightboxCounter" class="autumn-tag me-2"></span>
-            <span id="autumnLightboxTitle" class="fw-semibold"></span>
-          </div>
+          <h5 class="modal-title fw-bold" id="titreImageAgrandi">Aperçu</h5>
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
         </div>
-        <div class="modal-body d-flex align-items-center justify-content-between gap-2 p-3 p-md-4">
-          <button type="button" id="autumnPrevShot" class="btn btn-autumn-outline px-3 py-2" title="Image précédente">
-            <i class="bi bi-chevron-left fs-5"></i>
-          </button>
-
-          <div class="lightbox-autumn-stage flex-grow-1 text-center">
-            <img id="autumnLightboxImg" src="" alt="">
-          </div>
-
-          <button type="button" id="autumnNextShot" class="btn btn-autumn-outline px-3 py-2" title="Image suivante">
-            <i class="bi bi-chevron-right fs-5"></i>
-          </button>
+        <div class="modal-body text-center">
+          <img id="imageAgrandiSrc" src="" alt="" class="img-fluid rounded-3" style="max-height: 75vh;">
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Bootstrap 5.3 JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
 
-  <!-- Script visionneuse d'images cliquables -->
   <script>
     (function () {
-      const lightboxEl = document.getElementById('autumnLightbox');
-      const lightboxModal = new bootstrap.Modal(lightboxEl);
-      const lightboxImg = document.getElementById('autumnLightboxImg');
-      const lightboxTitle = document.getElementById('autumnLightboxTitle');
-      const lightboxCounter = document.getElementById('autumnLightboxCounter');
-      const prevBtn = document.getElementById('autumnPrevShot');
-      const nextBtn = document.getElementById('autumnNextShot');
+      const modalEl = document.getElementById('modalAgrandirImage');
+      const modalInstance = new bootstrap.Modal(modalEl);
+      const imgTarget = document.getElementById('imageAgrandiSrc');
+      const titleTarget = document.getElementById('titreImageAgrandi');
 
-      let shots = [];
-      let idx = 0;
-
-      document.querySelectorAll('.autumn-modal .modal-body').forEach((body) => {
-        const cardShots = Array.from(body.querySelectorAll('.clickable-shot'));
-        const imgs = cardShots.map((card) => card.querySelector('img')).filter(Boolean);
-
-        cardShots.forEach((card, i) => {
-          card.addEventListener('click', () => {
-            shots = imgs;
-            idx = i;
-            renderShot();
-            lightboxModal.show();
-          });
+      document.querySelectorAll('.carte-capture').forEach((carte) => {
+        carte.addEventListener('click', function () {
+          const img = this.querySelector('img');
+          if (!img) return;
+          imgTarget.src = img.src;
+          imgTarget.alt = img.alt;
+          titleTarget.textContent = img.alt || 'Aperçu du projet';
+          modalInstance.show();
         });
-      });
-
-      function renderShot() {
-        const current = shots[idx];
-        if (!current) return;
-        lightboxImg.src = current.src;
-        lightboxImg.alt = current.alt || 'Capture projet';
-        lightboxTitle.textContent = current.alt || 'Capture projet';
-        lightboxCounter.textContent = `${idx + 1} / ${shots.length}`;
-        prevBtn.disabled = shots.length <= 1;
-        nextBtn.disabled = shots.length <= 1;
-      }
-
-      prevBtn.addEventListener('click', () => {
-        if (!shots.length) return;
-        idx = (idx - 1 + shots.length) % shots.length;
-        renderShot();
-      });
-
-      nextBtn.addEventListener('click', () => {
-        if (!shots.length) return;
-        idx = (idx + 1) % shots.length;
-        renderShot();
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (!lightboxEl.classList.contains('show')) return;
-        if (e.key === 'ArrowLeft') prevBtn.click();
-        if (e.key === 'ArrowRight') nextBtn.click();
       });
     })();
   </script>
