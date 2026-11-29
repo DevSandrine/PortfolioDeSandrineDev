@@ -1,70 +1,272 @@
 <!DOCTYPE html>
-<html lang="fr">
-
+<html lang="fr" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sandrine Devaradja - Portfolio</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Polices éditoriales : Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
-    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css">
-  <script src="https://kit.fontawesome.com/14273d579a.js" crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="style.css">
+  <!-- Icônes Bootstrap Icons & Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuration de la palette Pastel Poudrée & Blanc Pur -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pure: '#FFFFFF',
+            offwhite: '#FAF9F7',
+            ink: '#1E1D1B',
+            inkMuted: '#635F5A',
+            lavender: '#9B8EC4',
+            lavenderSoft: '#E6E0F8',
+            roseNude: '#C98B8E',
+            roseSoft: '#F5E1E2',
+            sage: '#7FA08E',
+            sageSoft: '#DCE8E1',
+            champagne: '#B9975B',
+            champagneSoft: '#F2E8D5',
+            borderLight: '#ECE8E1',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            editorial: '0 20px 50px -15px rgba(30, 29, 27, 0.06)',
+            subtle: '0 4px 24px -4px rgba(30, 29, 27, 0.04)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFFFF;
+      color: #1E1D1B;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Révélation fluide au défilement */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animation tiroir latéral (offcanvas chic) */
+    @keyframes drawerSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(28px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .drawer-panel {
+      animation: drawerSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Animation Lightbox plein écran */
+    @keyframes lightboxZoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .lightbox-content {
+      animation: lightboxZoomIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Style des cartes de captures cliquables */
+    .carte-capture {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid #ECE8E1;
+      background-color: #FAF9F7;
+      cursor: zoom-in;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .carte-capture:hover {
+      transform: translateY(-2px);
+      border-color: #B9975B;
+      box-shadow: 0 14px 30px -10px rgba(30, 29, 27, 0.09);
+    }
+
+    .carte-capture img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+
+    .carte-capture:hover img {
+      transform: scale(1.03);
+    }
+
+    .legende-zoom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #635F5A;
+      background-color: #FFFFFF;
+      border-top: 1px solid #ECE8E1;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .carte-capture:hover .legende-zoom {
+      color: #1E1D1B;
+      background-color: #F2E8D5;
+    }
+  </style>
 </head>
 
-<body>
-  <header>
-    <nav class="navbar navbar-expand-md fixed-top navbar-dark barre-automne py-3">
-      <div class="container">
-        <a class="navbar-brand text-uppercase fw-bold d-flex align-items-center gap-2" href="#">
-          <span class="etiquette-automne py-1 px-2">Sandrine</span>
-          <span>Devaradja</span>
+<body class="antialiased selection:bg-lavenderSoft selection:text-ink">
+  <!-- =====================================================================
+       EN-TÊTE / NAVIGATION MINIMALISTE FIXE
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-pure/90 backdrop-blur-md border-b border-borderLight">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="flex items-center justify-between h-20">
+        <!-- Identité éditoriale -->
+        <a
+          href="#"
+          class="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne rounded-full"
+        >
+          <span
+            class="px-3 py-1 rounded-full bg-champagneSoft border border-champagne/30 text-[11px] uppercase tracking-[0.18em] font-semibold text-ink transition-colors group-hover:bg-lavenderSoft"
+          >
+            Sandrine
+          </span>
+          <span class="font-editorial text-xl sm:text-2xl font-semibold tracking-wide text-ink">
+            Devaradja
+          </span>
         </a>
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-          <ul class="navbar-nav gap-md-3 mt-3 mt-md-0">
-            <li class="nav-item">
-              <a class="nav-link" href="#presentation">Qui suis-je ?</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#expertise">Expertises</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#portfolio">Portfolio</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#contact">Contact</a>
-            </li>
-          </ul>
+
+        <!-- Liens de navigation Desktop -->
+        <nav
+          aria-label="Navigation principale"
+          class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.16em] font-medium text-inkMuted"
+        >
+          <a href="#presentation" class="hover:text-ink transition-colors py-1">Qui suis-je ?</a>
+          <a href="#expertise" class="hover:text-ink transition-colors py-1">Expertises</a>
+          <a href="#portfolio" class="hover:text-ink transition-colors py-1">Portfolio</a>
+          <a href="#contact" class="hover:text-ink transition-colors py-1">Contact</a>
+        </nav>
+
+        <!-- Bouton GitHub & Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <a
+            href="https://github.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium tracking-wide text-ink bg-offwhite hover:bg-champagneSoft border border-borderLight transition-colors"
+            aria-label="Profil GitHub"
+          >
+            <i class="bi bi-github text-sm"></i>
+            <span>GitHub</span>
+          </a>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            class="md:hidden p-2.5 rounded-full border border-borderLight bg-offwhite text-ink hover:bg-champagneSoft transition-colors"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            aria-label="Ouvrir la navigation"
+          >
+            <i id="iconOpen" class="bi bi-list text-lg leading-none"></i>
+            <i id="iconClose" class="bi bi-x-lg text-base leading-none hidden"></i>
+          </button>
         </div>
       </div>
-    </nav>
+
+      <!-- Menu Mobile déroulant -->
+      <div id="mobileMenu" class="md:hidden hidden pb-5 pt-2 border-t border-borderLight">
+        <div class="flex flex-col gap-1.5">
+          <a href="#presentation" class="mobile-link px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-[0.15em] font-medium text-ink hover:bg-offwhite">
+            Qui suis-je ?
+          </a>
+          <a href="#expertise" class="mobile-link px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-[0.15em] font-medium text-ink hover:bg-offwhite">
+            Expertises
+          </a>
+          <a href="#portfolio" class="mobile-link px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-[0.15em] font-medium text-ink hover:bg-offwhite">
+            Portfolio
+          </a>
+          <a href="#contact" class="mobile-link px-3.5 py-2.5 rounded-xl text-xs uppercase tracking-[0.15em] font-medium text-ink hover:bg-offwhite">
+            Contact
+          </a>
+        </div>
+      </div>
+    </div>
   </header>
 
   <main>
-    <!-- Présentation -->
-    <section id="presentation" class="hero-cadre-automne">
-      <div class="container">
-        <div class="row gy-5 align-items-center">
-          <div class="col-12 col-lg-7">
-            <span class="etiquette-automne mb-3">
-              <i class="bi bi-brightness-high-fill"></i> Développeuse Logiciel Freelance
-            </span>
-            <h1 class="display-5 fw-bold mb-2">
-              Je suis <span class="texte-degrade-automne">Sandrine Devaradja</span>
-            </h1>
-            <h2 class="h4 fw-normal mb-4" style="color: #f7b955;">Bienvenue dans mon univers créatif</h2>
+    <!-- =====================================================================
+         SECTION 1 : PRÉSENTATION (QUI SUIS-JE ?)
+         ===================================================================== -->
+    <section id="presentation" class="relative overflow-hidden pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28 bg-pure">
+      <!-- Halos pastel très doux en arrière-plan -->
+      <div aria-hidden="true" class="pointer-events-none absolute -top-24 right-0 w-[26rem] h-[26rem] rounded-full bg-lavenderSoft/60 blur-3xl"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute top-48 -left-24 w-[22rem] h-[22rem] rounded-full bg-roseSoft/65 blur-3xl"></div>
 
-            <div style="color: var(--automne-texte-doux);">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          <!-- Colonne Texte (7 colonnes) -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-champagneSoft/85 border border-champagne/25 text-ink text-xs font-medium tracking-wide">
+              <i class="bi bi-brightness-high-fill text-champagne"></i>
+              <span>Développeuse Logiciel Freelance</span>
+            </div>
+
+            <div class="space-y-2">
+              <h1 class="font-editorial text-4xl sm:text-5xl lg:text-[3.65rem] leading-[1.08] tracking-[-0.01em] text-ink font-semibold">
+                Je suis <span class="italic text-champagne">Sandrine Devaradja</span>
+              </h1>
+              <h2 class="font-editorial italic text-2xl sm:text-3xl text-lavender font-medium">
+                Bienvenue dans mon univers créatif
+              </h2>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-base text-inkMuted leading-relaxed">
               <p>
                 Bonjour! Je m'appelle Devaradja Sandrine.
                 Forte d'une solide formation théorique et pratique, je me suis spécialisée dans le génie logiciel, l'ingénierie des systèmes et l'optimisation de solutions informatiques.
@@ -75,541 +277,1258 @@
               <p>
                 En tant que freelance, je suis en mesure de vous proposer des services adaptés à vos besoins, en travaillant avec rigueur, autonomie, et dans le respect des délais. Je m'engage à fournir des solutions sur mesure et de qualité pour contribuer à la réussite de vos projets technologiques.
               </p>
-              <p class="mb-0">
+              <p class="font-medium text-ink">
                 Je suis à votre disposition pour toute information complémentaire.
               </p>
             </div>
 
-            <div class="d-flex flex-wrap gap-3 mt-4">
-              <a href="#expertise" class="btn bouton-automne">Mon expertise web</a>
-              <a href="#portfolio" class="btn bouton-automne-doux">Voir mes projets</a>
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a
+                href="#expertise"
+                class="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-ink hover:bg-ink/85 text-pure text-xs uppercase tracking-[0.15em] font-medium transition-all shadow-editorial"
+              >
+                <span>Mon expertise web</span>
+                <i class="bi bi-arrow-down-right text-sm"></i>
+              </a>
+              <a
+                href="#portfolio"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-offwhite hover:bg-champagneSoft text-ink border border-borderLight text-xs uppercase tracking-[0.15em] font-medium transition-all"
+              >
+                <span>Voir mes projets</span>
+              </a>
             </div>
           </div>
 
-          <div class="col-12 col-lg-5 text-center">
-            <div class="portrait-organique d-inline-block">
-              <img src="images/Pic.png" alt="Devaradja Sandrine">
+          <!-- Colonne Portrait Éditorial (5 colonnes) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-sm rounded-[2.25rem] bg-offwhite border border-borderLight p-5 sm:p-6 shadow-editorial">
+              <!-- Cadre décoratif pastel -->
+              <div class="rounded-[1.75rem] bg-gradient-to-br from-roseSoft/70 via-champagneSoft/70 to-lavenderSoft/70 p-4 border border-pure">
+                <div class="aspect-[4/5] rounded-[1.35rem] overflow-hidden bg-pure border border-borderLight flex items-center justify-center relative">
+                  <img
+                    src="images/Pic.png"
+                    alt="Devaradja Sandrine"
+                    data-fallback-label="Devaradja Sandrine"
+                    data-fallback-sub="images/Pic.png"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <!-- Légende éditoriale sous le portrait -->
+              <div class="mt-4 pt-3 border-t border-borderLight flex items-center justify-between px-1">
+                <div>
+                  <p class="font-editorial text-lg font-semibold text-ink leading-tight">Sandrine Devaradja</p>
+                  <p class="text-xs text-inkMuted">Génie Logiciel &amp; Développement Web</p>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-sageSoft text-ink text-[11px] font-medium">
+                  Freelance
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Expertise (avec onglets pour une lecture claire) -->
-    <section id="expertise" class="py-5 section-chataigne">
-      <div class="container">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-3">
+    <!-- =====================================================================
+         SECTION 2 : EXPERTISES (ONGLETS LANGAGES & OUTILS / FRAMEWORKS / SQL)
+         ===================================================================== -->
+    <section id="expertise" class="py-20 sm:py-24 border-t border-borderLight bg-offwhite">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+        <!-- En-tête de section + Navigation par onglets -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal-item">
+          <div class="space-y-2">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-lavenderSoft text-ink text-[11px] uppercase tracking-[0.18em] font-semibold">
+              Savoir-faire technique
+            </span>
+            <h2 class="font-editorial text-3xl sm:text-5xl text-ink font-semibold leading-tight">
+              Mon expertise
+            </h2>
+            <p class="text-sm sm:text-base text-inkMuted">
+              Développement d'applications, web et design
+            </p>
+          </div>
+
+          <!-- Onglets interactifs -->
+          <div
+            role="tablist"
+            aria-label="Catégories d'expertise"
+            class="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl sm:rounded-full bg-pure border border-borderLight shadow-subtle"
+          >
+            <button
+              id="dev-tab"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-controls="tab-dev"
+              class="expertise-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer bg-ink text-pure"
+            >
+              Langages (90% / 80%)
+            </button>
+            <button
+              id="outils-tab"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-controls="tab-outils"
+              class="expertise-tab-btn px-5 py-2.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer text-inkMuted hover:text-ink"
+            >
+              Outils, Frameworks &amp; SQL
+            </button>
+          </div>
+        </div>
+
+        <!-- Contenu Onglet 1 : Langages -->
+        <div id="tab-dev" role="tabpanel" aria-labelledby="dev-tab" class="expertise-tab-panel">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Liste des langages (7 colonnes) -->
+            <div class="lg:col-span-7 space-y-3.5">
+              <!-- HTML5/CSS : 90% -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-pure border border-borderLight shadow-subtle">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <div class="sm:w-44 flex items-center gap-3 shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-roseSoft flex items-center justify-center text-roseNude">
+                      <i class="fab fa-html5 text-xl"></i>
+                    </span>
+                    <span class="font-semibold text-sm text-ink">HTML5/CSS</span>
+                  </div>
+                  <div class="flex-1">
+                    <div class="w-full h-6 rounded-full bg-offwhite border border-borderLight overflow-hidden p-0.5">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-roseSoft via-roseNude/75 to-champagneSoft flex items-center justify-end pr-3 text-[11px] font-bold text-ink"
+                        style="width: 90%;"
+                        role="progressbar"
+                        aria-valuenow="90"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        90%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Java : 80% -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-pure border border-borderLight shadow-subtle">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <div class="sm:w-44 flex items-center gap-3 shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-champagneSoft flex items-center justify-center text-champagne">
+                      <i class="fab fa-java text-xl"></i>
+                    </span>
+                    <span class="font-semibold text-sm text-ink">Java</span>
+                  </div>
+                  <div class="flex-1">
+                    <div class="w-full h-6 rounded-full bg-offwhite border border-borderLight overflow-hidden p-0.5">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-champagneSoft to-champagne/70 flex items-center justify-end pr-3 text-[11px] font-bold text-ink"
+                        style="width: 80%;"
+                        role="progressbar"
+                        aria-valuenow="80"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        80%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- C# : 80% -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-pure border border-borderLight shadow-subtle">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <div class="sm:w-44 flex items-center gap-3 shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-lavenderSoft flex items-center justify-center text-lavender">
+                      <i class="fas fa-code text-lg"></i>
+                    </span>
+                    <span class="font-semibold text-sm text-ink">C#</span>
+                  </div>
+                  <div class="flex-1">
+                    <div class="w-full h-6 rounded-full bg-offwhite border border-borderLight overflow-hidden p-0.5">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-lavenderSoft to-lavender/75 flex items-center justify-end pr-3 text-[11px] font-bold text-ink"
+                        style="width: 80%;"
+                        role="progressbar"
+                        aria-valuenow="80"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        80%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PHP : 80% -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-pure border border-borderLight shadow-subtle">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <div class="sm:w-44 flex items-center gap-3 shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-sageSoft flex items-center justify-center text-sage">
+                      <i class="fab fa-php text-xl"></i>
+                    </span>
+                    <span class="font-semibold text-sm text-ink">PHP</span>
+                  </div>
+                  <div class="flex-1">
+                    <div class="w-full h-6 rounded-full bg-offwhite border border-borderLight overflow-hidden p-0.5">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-sageSoft to-sage/75 flex items-center justify-end pr-3 text-[11px] font-bold text-ink"
+                        style="width: 80%;"
+                        role="progressbar"
+                        aria-valuenow="80"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        80%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PYTHON : 80% -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-pure border border-borderLight shadow-subtle">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <div class="sm:w-44 flex items-center gap-3 shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-champagneSoft flex items-center justify-center text-champagne">
+                      <i class="fab fa-python text-xl"></i>
+                    </span>
+                    <span class="font-semibold text-sm text-ink">PYTHON</span>
+                  </div>
+                  <div class="flex-1">
+                    <div class="w-full h-6 rounded-full bg-offwhite border border-borderLight overflow-hidden p-0.5">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-champagneSoft to-roseNude/65 flex items-center justify-end pr-3 text-[11px] font-bold text-ink"
+                        style="width: 80%;"
+                        role="progressbar"
+                        aria-valuenow="80"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        80%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Illustration Code PHP (5 colonnes) -->
+            <div class="lg:col-span-5">
+              <div class="rounded-[1.75rem] bg-pure border border-borderLight p-3 shadow-editorial">
+                <div class="aspect-[4/3] rounded-[1.25rem] overflow-hidden bg-offwhite">
+                  <img
+                    src="images/code.jpg"
+                    alt="écran montrant du code php"
+                    data-fallback-label="Développement & Code"
+                    data-fallback-sub="images/code.jpg"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenu Onglet 2 : Outils, Frameworks & SQL -->
+        <div id="tab-outils" role="tabpanel" aria-labelledby="outils-tab" class="expertise-tab-panel hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Illustration Design & Outils (5 colonnes) -->
+            <div class="lg:col-span-5 order-2 lg:order-1">
+              <div class="rounded-[1.75rem] bg-pure border border-borderLight p-3 shadow-editorial">
+                <div class="aspect-[4/3] rounded-[1.25rem] overflow-hidden bg-offwhite">
+                  <img
+                    src="images/design.jpg"
+                    alt="écran montrant des designs"
+                    data-fallback-label="Outils, Frameworks & Design"
+                    data-fallback-sub="images/design.jpg"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Liste des outils et frameworks (7 colonnes) -->
+            <div class="lg:col-span-7 space-y-3.5 order-1 lg:order-2">
+              <!-- GITLAB / GIT BASH : 80% -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-pure border border-borderLight shadow-subtle">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <div class="sm:w-48 flex items-center gap-3 shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-champagneSoft flex items-center justify-center text-champagne">
+                      <i class="fab fa-git text-xl"></i>
+                    </span>
+                    <span class="font-semibold text-sm text-ink">GITLAB/ GIT BASH</span>
+                  </div>
+                  <div class="flex-1">
+                    <div class="w-full h-6 rounded-full bg-offwhite border border-borderLight overflow-hidden p-0.5">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-champagneSoft to-champagne/75 flex items-center justify-end pr-3 text-[11px] font-bold text-ink"
+                        style="width: 80%;"
+                        role="progressbar"
+                        aria-valuenow="80"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        80%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- FONT AWESOME : 100% -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-pure border border-borderLight shadow-subtle" title="100%">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <div class="sm:w-48 flex items-center gap-3 shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-lavenderSoft flex items-center justify-center text-lavender">
+                      <i class="fab fa-font-awesome text-xl"></i>
+                    </span>
+                    <span class="font-semibold text-sm text-ink">FONT AWESOME</span>
+                  </div>
+                  <div class="flex-1">
+                    <div class="w-full h-6 rounded-full bg-offwhite border border-borderLight overflow-hidden p-0.5">
+                      <div
+                        class="h-full w-full rounded-full bg-gradient-to-r from-lavenderSoft via-lavender/70 to-roseSoft flex items-center justify-end pr-3 text-[11px] font-bold text-ink"
+                        role="progressbar"
+                        aria-valuenow="100"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        100%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bootstrap : 80% -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-pure border border-borderLight shadow-subtle">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <div class="sm:w-48 flex items-center gap-3 shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-lavenderSoft flex items-center justify-center text-lavender">
+                      <i class="fab fa-bootstrap text-xl"></i>
+                    </span>
+                    <span class="font-semibold text-sm text-ink">Bootstrap</span>
+                  </div>
+                  <div class="flex-1">
+                    <div class="w-full h-6 rounded-full bg-offwhite border border-borderLight overflow-hidden p-0.5">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-lavenderSoft to-lavender/75 flex items-center justify-end pr-3 text-[11px] font-bold text-ink"
+                        style="width: 80%;"
+                        role="progressbar"
+                        aria-valuenow="80"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        80%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- LARAVEL : 80% -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-pure border border-borderLight shadow-subtle">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <div class="sm:w-48 flex items-center gap-3 shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-roseSoft flex items-center justify-center text-roseNude">
+                      <i class="fab fa-laravel text-xl"></i>
+                    </span>
+                    <span class="font-semibold text-sm text-ink">LARAVEL</span>
+                  </div>
+                  <div class="flex-1">
+                    <div class="w-full h-6 rounded-full bg-offwhite border border-borderLight overflow-hidden p-0.5">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-roseSoft to-roseNude/75 flex items-center justify-end pr-3 text-[11px] font-bold text-ink"
+                        style="width: 80%;"
+                        role="progressbar"
+                        aria-valuenow="80"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        80%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SQL : 90% -->
+              <div class="p-4 sm:p-5 rounded-2xl bg-pure border border-borderLight shadow-subtle">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+                  <div class="sm:w-48 flex items-center gap-3 shrink-0">
+                    <span class="w-10 h-10 rounded-xl bg-sageSoft flex items-center justify-center text-sage">
+                      <i class="fas fa-database text-lg"></i>
+                    </span>
+                    <span class="font-semibold text-sm text-ink">SQL</span>
+                  </div>
+                  <div class="flex-1">
+                    <div class="w-full h-6 rounded-full bg-offwhite border border-borderLight overflow-hidden p-0.5">
+                      <div
+                        class="h-full rounded-full bg-gradient-to-r from-sageSoft via-sage/70 to-champagneSoft flex items-center justify-end pr-3 text-[11px] font-bold text-ink"
+                        style="width: 90%;"
+                        role="progressbar"
+                        aria-valuenow="90"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                      >
+                        90%
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 : PORTFOLIO (4 PROJETS + TIROIRS LATÉRAUX DÉTAILLÉS)
+         ===================================================================== -->
+    <section id="portfolio" class="py-20 sm:py-24 border-t border-borderLight bg-pure">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="max-w-2xl mb-14 space-y-2 reveal-item">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-roseSoft text-ink text-[11px] uppercase tracking-[0.18em] font-semibold">
+            Réalisations
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-5xl text-ink font-semibold leading-tight">
+            Mon portfolio
+          </h2>
+          <p class="text-sm sm:text-base text-inkMuted">
+            Projets — cliquez sur « En savoir plus », puis cliquez sur chaque image pour l'agrandir
+          </p>
+        </div>
+
+        <!-- Grille des 4 projets -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7">
+          <!-- Projet 1 : Projet Stage 1 -->
+          <article class="reveal-item group rounded-[1.75rem] bg-pure border border-borderLight overflow-hidden shadow-subtle hover:shadow-editorial hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="h-44 p-5 bg-gradient-to-br from-champagneSoft/85 via-offwhite to-roseSoft/60 border-b border-borderLight flex items-center justify-center">
+              <div class="w-full h-full rounded-2xl bg-pure/90 border border-pure p-3 flex items-center justify-center overflow-hidden shadow-subtle">
+                <img
+                  src="images/xpilab.png"
+                  alt="Projet Stage 1"
+                  data-fallback-label="Xpilab — Stage 1"
+                  data-fallback-sub="images/xpilab.png"
+                  class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+            <div class="p-6 flex flex-col flex-grow">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-champagne font-semibold mb-1.5">
+                Stage • Web Responsive
+              </span>
+              <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">
+                Projet Stage 1
+              </h3>
+              <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                Réalisation d'un site vitrine
+              </p>
+              <button
+                type="button"
+                data-open-drawer="infoProjet1"
+                class="mt-auto w-full py-3 px-4 rounded-full bg-ink hover:bg-ink/85 text-pure text-xs uppercase tracking-[0.14em] font-medium transition-colors cursor-pointer"
+              >
+                En savoir plus
+              </button>
+            </div>
+          </article>
+
+          <!-- Projet 2 : Projet Stage 2 -->
+          <article class="reveal-item group rounded-[1.75rem] bg-pure border border-borderLight overflow-hidden shadow-subtle hover:shadow-editorial hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="h-44 p-5 bg-gradient-to-br from-lavenderSoft/85 via-offwhite to-champagneSoft/60 border-b border-borderLight flex items-center justify-center">
+              <div class="w-full h-full rounded-2xl bg-pure/90 border border-pure p-3 flex items-center justify-center overflow-hidden shadow-subtle">
+                <img
+                  src="images/xpilab.png"
+                  alt="Projet Stage 2"
+                  data-fallback-label="Xpilab — Stage 2"
+                  data-fallback-sub="images/xpilab.png"
+                  class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+            <div class="p-6 flex flex-col flex-grow">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-lavender font-semibold mb-1.5">
+                Stage • Application Métier
+              </span>
+              <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">
+                Projet Stage 2
+              </h3>
+              <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                Réalisation d'une application de gestion de taux d'intérêt immobilier
+              </p>
+              <button
+                type="button"
+                data-open-drawer="infoProjet2"
+                class="mt-auto w-full py-3 px-4 rounded-full bg-ink hover:bg-ink/85 text-pure text-xs uppercase tracking-[0.14em] font-medium transition-colors cursor-pointer"
+              >
+                En savoir plus
+              </button>
+            </div>
+          </article>
+
+          <!-- Projet 3 : AP 1 -->
+          <article class="reveal-item group rounded-[1.75rem] bg-pure border border-borderLight overflow-hidden shadow-subtle hover:shadow-editorial hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="h-44 p-5 bg-gradient-to-br from-sageSoft/85 via-offwhite to-lavenderSoft/60 border-b border-borderLight flex items-center justify-center">
+              <div class="w-full h-full rounded-2xl bg-pure/90 border border-pure p-3 flex items-center justify-center overflow-hidden shadow-subtle">
+                <img
+                  src="images/gsb.png"
+                  alt="AP 1 GSB Frais"
+                  data-fallback-label="GSB Frais — AP 1"
+                  data-fallback-sub="images/gsb.png"
+                  class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+            <div class="p-6 flex flex-col flex-grow">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-sage font-semibold mb-1.5">
+                Atelier Professionnel 1
+              </span>
+              <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">
+                AP 1
+              </h3>
+              <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                GSB Frais
+              </p>
+              <button
+                type="button"
+                data-open-drawer="infoProjet3"
+                class="mt-auto w-full py-3 px-4 rounded-full bg-ink hover:bg-ink/85 text-pure text-xs uppercase tracking-[0.14em] font-medium transition-colors cursor-pointer"
+              >
+                En savoir plus
+              </button>
+            </div>
+          </article>
+
+          <!-- Projet 4 : AP 2 -->
+          <article class="reveal-item group rounded-[1.75rem] bg-pure border border-borderLight overflow-hidden shadow-subtle hover:shadow-editorial hover:-translate-y-1 transition-all duration-300 flex flex-col">
+            <div class="h-44 p-5 bg-gradient-to-br from-roseSoft/85 via-offwhite to-sageSoft/60 border-b border-borderLight flex items-center justify-center">
+              <div class="w-full h-full rounded-2xl bg-pure/90 border border-pure p-3 flex items-center justify-center overflow-hidden shadow-subtle">
+                <img
+                  src="images/gsb.png"
+                  alt="AP 2 GSB C# WPF"
+                  data-fallback-label="GSB C# WPF — AP 2"
+                  data-fallback-sub="images/gsb.png"
+                  class="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+            <div class="p-6 flex flex-col flex-grow">
+              <span class="text-[11px] uppercase tracking-[0.16em] text-roseNude font-semibold mb-1.5">
+                Atelier Professionnel 2
+              </span>
+              <h3 class="font-editorial text-2xl font-semibold text-ink mb-2">
+                AP 2
+              </h3>
+              <p class="text-sm text-inkMuted leading-relaxed mb-6">
+                GSB C# WPF
+              </p>
+              <button
+                type="button"
+                data-open-drawer="infoProjet4"
+                class="mt-auto w-full py-3 px-4 rounded-full bg-ink hover:bg-ink/85 text-pure text-xs uppercase tracking-[0.14em] font-medium transition-colors cursor-pointer"
+              >
+                En savoir plus
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4 : CONTACT (FORMULAIRE MAILTO COMPLET)
+         ===================================================================== -->
+    <section id="contact" class="py-20 sm:py-24 border-t border-borderLight bg-offwhite">
+      <div class="max-w-3xl mx-auto px-5 sm:px-8 lg:px-10 reveal-item">
+        <div class="text-center mb-10 space-y-2">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-sageSoft text-ink text-[11px] uppercase tracking-[0.18em] font-semibold">
+            Contact
+          </span>
+          <h2 class="font-editorial text-3xl sm:text-5xl text-ink font-semibold">
+            Contact
+          </h2>
+          <p class="text-sm sm:text-base text-inkMuted">
+            Discutons de votre projet
+          </p>
+        </div>
+
+        <form
+          action="mailto:sandrine.devaradja@exemple.fr"
+          method="post"
+          enctype="text/plain"
+          class="rounded-[2rem] bg-pure border border-borderLight p-6 sm:p-10 shadow-editorial space-y-5"
+        >
           <div>
-            <span class="etiquette-automne mb-2">Savoir-faire technique</span>
-            <h2 class="h1 fw-bold mb-1">Mon expertise</h2>
-            <p class="mb-0" style="color: var(--automne-texte-doux);">Développement d'applications, web et design</p>
+            <label for="nomContact" class="block text-xs uppercase tracking-[0.14em] font-semibold text-ink mb-2">
+              Nom
+            </label>
+            <input
+              type="text"
+              id="nomContact"
+              name="nom"
+              placeholder="Votre nom"
+              required
+              class="w-full px-4 py-3.5 rounded-2xl bg-offwhite border border-borderLight text-sm text-ink placeholder:text-inkMuted/60 focus:outline-none focus:border-champagne focus:bg-pure transition-colors"
+            />
           </div>
 
-          <ul class="nav onglets-automne gap-2" id="expertiseTabs" role="tablist">
-            <li class="nav-item" role="presentation">
-              <button class="nav-link active" id="dev-tab" data-bs-toggle="tab" data-bs-target="#tab-dev" type="button" role="tab">
-                Langages (90% / 80%)
-              </button>
-            </li>
-            <li class="nav-item" role="presentation">
-              <button class="nav-link" id="outils-tab" data-bs-toggle="tab" data-bs-target="#tab-outils" type="button" role="tab">
-                Outils, Frameworks & SQL
-              </button>
-            </li>
-          </ul>
-        </div>
-
-        <div class="tab-content" id="expertiseTabsContent">
-          <!-- Onglet Développement -->
-          <div class="tab-pane fade show active" id="tab-dev" role="tabpanel">
-            <div class="row align-items-center gy-4">
-              <div class="col-12 col-lg-7">
-                <div class="mb-3 p-3 fiche-automne">
-                  <div class="row align-items-center">
-                    <div class="col-5 col-sm-4">
-                      <div class="d-flex align-items-center">
-                        <i class="fab fa-html5 fa-2x me-3" style="color: #f7b955;"></i>
-                        <p class="fw-bold m-0">HTML5/CSS</p>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="progress barre-automne-progres">
-                        <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mb-3 p-3 fiche-automne">
-                  <div class="row align-items-center">
-                    <div class="col-5 col-sm-4">
-                      <div class="d-flex align-items-center">
-                        <i class="fab fa-java fa-2x me-3" style="color: #f7b955;"></i>
-                        <p class="fw-bold m-0">Java</p>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="progress barre-automne-progres">
-                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mb-3 p-3 fiche-automne">
-                  <div class="row align-items-center">
-                    <div class="col-5 col-sm-4">
-                      <div class="d-flex align-items-center">
-                        <i class="fas fa-code fa-2x me-3" style="color: #f7b955;"></i>
-                        <p class="fw-bold m-0">C#</p>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="progress barre-automne-progres">
-                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mb-3 p-3 fiche-automne">
-                  <div class="row align-items-center">
-                    <div class="col-5 col-sm-4">
-                      <div class="d-flex align-items-center">
-                        <i class="fab fa-php fa-2x me-3" style="color: #f7b955;"></i>
-                        <p class="fw-bold m-0">PHP</p>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="progress barre-automne-progres">
-                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mb-3 p-3 fiche-automne">
-                  <div class="row align-items-center">
-                    <div class="col-5 col-sm-4">
-                      <div class="d-flex align-items-center">
-                        <i class="fab fa-python fa-2x me-3" style="color: #f7b955;"></i>
-                        <p class="fw-bold m-0">PYTHON</p>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="progress barre-automne-progres">
-                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="col-12 col-lg-5">
-                <div class="fiche-automne p-2">
-                  <img src="images/code.jpg" alt="écran montrant du code php" class="img-fluid rounded-3">
-                </div>
-              </div>
-            </div>
+          <div>
+            <label for="emailContact" class="block text-xs uppercase tracking-[0.14em] font-semibold text-ink mb-2">
+              Email
+            </label>
+            <input
+              type="email"
+              id="emailContact"
+              name="email"
+              placeholder="votre@email.com"
+              required
+              class="w-full px-4 py-3.5 rounded-2xl bg-offwhite border border-borderLight text-sm text-ink placeholder:text-inkMuted/60 focus:outline-none focus:border-champagne focus:bg-pure transition-colors"
+            />
           </div>
 
-          <!-- Onglet Design & Outils -->
-          <div class="tab-pane fade" id="tab-outils" role="tabpanel">
-            <div class="row align-items-center gy-4">
-              <div class="col-12 col-lg-5">
-                <div class="fiche-automne p-2">
-                  <img src="images/design.jpg" alt="écran montrant des designs" class="img-fluid rounded-3">
-                </div>
-              </div>
-
-              <div class="col-12 col-lg-7">
-                <div class="mb-3 p-3 fiche-automne">
-                  <div class="row align-items-center">
-                    <div class="col-5 col-sm-4">
-                      <div class="d-flex align-items-center">
-                        <i class="fab fa-git fa-2x me-3" style="color: #f7b955;"></i>
-                        <p class="fw-bold m-0">GITLAB/ GIT BASH</p>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="progress barre-automne-progres">
-                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mb-3 p-3 fiche-automne">
-                  <div class="row align-items-center">
-                    <div class="col-5 col-sm-4">
-                      <div class="d-flex align-items-center">
-                        <i class="fab fa-font-awesome fa-2x me-3" style="color: #f7b955;"></i>
-                        <p class="fw-bold m-0">FONT AWESOME</p>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="progress barre-automne-progres" data-bs-toggle="tooltip" title="100%">
-                        <div class="progress-bar w-100" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">100%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mb-3 p-3 fiche-automne">
-                  <div class="row align-items-center">
-                    <div class="col-5 col-sm-4">
-                      <div class="d-flex align-items-center">
-                        <i class="fab fa-bootstrap fa-2x me-3" style="color: #f7b955;"></i>
-                        <p class="fw-bold m-0">Bootstrap</p>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="progress barre-automne-progres">
-                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mb-3 p-3 fiche-automne">
-                  <div class="row align-items-center">
-                    <div class="col-5 col-sm-4">
-                      <div class="d-flex align-items-center">
-                        <i class="fab fa-laravel fa-2x me-3" style="color: #f7b955;"></i>
-                        <p class="fw-bold m-0">LARAVEL</p>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="progress barre-automne-progres">
-                        <div class="progress-bar" role="progressbar" style="width: 80%;" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">80%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="mb-3 p-3 fiche-automne">
-                  <div class="row align-items-center">
-                    <div class="col-5 col-sm-4">
-                      <div class="d-flex align-items-center">
-                        <i class="fas fa-database fa-2x me-3" style="color: #f7b955;"></i>
-                        <p class="fw-bold m-0">SQL</p>
-                      </div>
-                    </div>
-                    <div class="col">
-                      <div class="progress barre-automne-progres">
-                        <div class="progress-bar" role="progressbar" style="width: 90%;" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">90%</div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Portfolio -->
-    <section id="portfolio" class="py-5">
-      <div class="container">
-        <span class="etiquette-automne mb-2">Réalisations</span>
-        <h2 class="h1 fw-bold mb-1">Mon portfolio</h2>
-        <p class="mb-4" style="color: var(--automne-texte-doux);">Projets — cliquez sur « En savoir plus », puis cliquez sur chaque image pour l'agrandir</p>
-
-        <div class="row g-4">
-          <!-- Projet 1 -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="fiche-automne d-flex flex-column h-100">
-              <div class="bandeau-projet">
-                <img src="images/xpilab.png" alt="Projet Stage 1">
-              </div>
-              <div class="p-4 d-flex flex-column flex-grow-1">
-                <h5 class="fw-bold mb-1">Projet Stage 1</h5>
-                <p class="small mb-4" style="color: var(--automne-texte-doux);">Réalisation d'un site vitrine</p>
-                <button type="button" class="btn bouton-automne mt-auto w-100" data-bs-toggle="offcanvas" data-bs-target="#infoProjet1"
-                  aria-controls="infoProjet1">En savoir plus</button>
-              </div>
-            </div>
-
-            <div class="offcanvas offcanvas-end w-100" tabindex="-1" id="infoProjet1" aria-labelledby="titelProjet1" style="max-width: 960px;">
-              <div class="offcanvas-header border-bottom" style="border-color: var(--automne-bord) !important;">
-                <h5 class="offcanvas-title fw-bold" id="titelProjet1">Stage 1</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-              </div>
-              <div class="offcanvas-body p-4">
-                <h3 class="mb-3" style="color: #f7b955;">Stage chez Xpilab : agence digitale</h3>
-                <p style="color: var(--automne-texte-doux);">
-                  (entreprise individuelle) J'ai dans le cadre de ma formation effectué deux stages. Ces 2 stages ont été réalisé au même endroit,chez Xpilab situé à Brunoy , dans une agence digitale dont les activités peincipale étaient, le développement web, Stratégie marketing & Communication digitale , création de contenu our les petites et moyennes entreprises (PME) françaises, ainsi que les associations désirant faire la transition numérique.
-                </p>
-                <p style="color: var(--automne-texte-doux);">
-                  Mon projet lors de ce premier stage était de développer un site vitrine responsive : cad qui consiste à rendre un site web accessible et adaptable à tous les devices : tablettes, smartphones, ... pour cela j'ai utilisé le langage html/css puis j'ai dû faire de la veille sur les différentes technologies à utilisées, notemment: bootstrap(est un framework CSS qui organise et gère la mise en page d'un site web) , les media queries(il est utilisé pour modifier l'affichage d'une page web selon la hauteur et la largeur de l'écran utilisé )et les breakpoint: (Un breakpoint (ou point de rupture) se réfère à la taille imposée par la fenêtre de rendu du navigateur qui fera varier proportionnellement le rendu visuel du site web affiché. Par exemple sur un PC moderne, vous aurez une zone d affichage du navigateur de 1 400 pixels de large.). J'ai dû cherché une fonctionnalité, qui devait rendre plus agréable la présentation des sites démos aux client. Pour cela j'ai choisi d'intégrer une fonctionnalité qui permet de scroller le site demo par le client.
-                </p>
-
-                <div class="ratio ratio-16x9 my-4 rounded-3 overflow-hidden">
-                  <iframe src="https://youtube.com/embed/9ZwYZ9OzBns" title="video site demo" allowfullscreen></iframe>
-                </div>
-
-                <p style="color: var(--automne-texte-doux);">J'ai commencé mon stage, en faisant d'abord de la veille sur Gitlab:</p>
-                <ul style="color: var(--automne-texte-doux);">
-                  <li>Fonctionnement de base de Git : Comprendre les concepts fondamentaux de Git, tels que les dépôts (repositories), les commits, les branches, les fusions (merges), etc.</li>
-                  <li>Installation et configuration de Git : Apprendre à installer Git sur votre système et à le configurer selon vos besoins, notamment en configurant votre nom d'utilisateur, votre adresse e-mail, etc.</li>
-                  <li>Utilisation de Git en ligne de commande : Se familiariser avec les commandes Git les plus couramment utilisées, telles que git init, git clone, git add, git commit, git push, git pull, git merge, etc.</li>
-                  <li>Gestion des branches : Comprendre l'importance des branches dans Git et comment les utiliser efficacement pour travailler sur des fonctionnalités isolées, des correctifs de bogues, etc.</li>
-                  <li>J'ai également utilisé la plateforme Notion , c'est un espace de travail , une plateforme qui permet d'organiser les tâches à faire au quotidien pour les différents membres d'une équipe, c'est comme une sorte de checklist des tâches de tous les jours,et ça permet aussi de partager des notes et tout type de documents.(un carte par membre, ils retrouvent les tâches à faires de chaque jour et check les tâches réaliser au fur et à mesure de l'accomplissement).Permet d'avoir une meilleur organisation et gestion du temps.</li>
-                </ul>
-
-                <div class="row g-3 mt-3">
-                  <div class="col-12 col-md-6">
-                    <div class="carte-capture">
-                      <img src="images/git1.png" alt="git1">
-                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                    </div>
-                  </div>
-                  <div class="col-12 col-md-6">
-                    <div class="carte-capture">
-                      <img src="images/git2.png" alt="git2">
-                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                    </div>
-                  </div>
-                  <div class="col-12 col-md-4">
-                    <div class="carte-capture">
-                      <img src="images/28ec04.png" alt="Notion">
-                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                    </div>
-                  </div>
-                  <div class="col-12 col-md-4">
-                    <div class="carte-capture">
-                      <img src="images/ap1_ 9.png" alt="serveur 1">
-                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                    </div>
-                  </div>
-                  <div class="col-12 col-md-4">
-                    <div class="carte-capture">
-                      <img src="images/ap1_10.png" alt="serveur 2">
-                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div>
+            <label for="messageContact" class="block text-xs uppercase tracking-[0.14em] font-semibold text-ink mb-2">
+              Message
+            </label>
+            <textarea
+              id="messageContact"
+              name="message"
+              rows="4"
+              placeholder="Votre message..."
+              required
+              class="w-full px-4 py-3.5 rounded-2xl bg-offwhite border border-borderLight text-sm text-ink placeholder:text-inkMuted/60 focus:outline-none focus:border-champagne focus:bg-pure transition-colors resize-y"
+            ></textarea>
           </div>
 
-          <!-- Projet 2 -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="fiche-automne d-flex flex-column h-100">
-              <div class="bandeau-projet">
-                <img src="images/xpilab.png" alt="Projet Stage 2">
-              </div>
-              <div class="p-4 d-flex flex-column flex-grow-1">
-                <h5 class="fw-bold mb-1">Projet Stage 2</h5>
-                <p class="small mb-4" style="color: var(--automne-texte-doux);">Réalisation d'une application de gestion de taux d'intérêt immobilier</p>
-                <button type="button" class="btn bouton-automne mt-auto w-100" data-bs-toggle="offcanvas" data-bs-target="#infoProjet2"
-                  aria-controls="infoProjet2">En savoir plus</button>
-              </div>
-            </div>
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <button
+              type="submit"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-ink hover:bg-ink/85 text-pure text-xs uppercase tracking-[0.16em] font-medium transition-all shadow-subtle cursor-pointer"
+            >
+              <span>Envoyer</span>
+              <i class="bi bi-send text-xs"></i>
+            </button>
 
-            <div class="offcanvas offcanvas-end w-100" tabindex="-1" id="infoProjet2" aria-labelledby="titelProjet2" style="max-width: 960px;">
-              <div class="offcanvas-header border-bottom" style="border-color: var(--automne-bord) !important;">
-                <h5 class="offcanvas-title fw-bold" id="titelProjet2">Stage 2</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-              </div>
-              <div class="offcanvas-body p-4">
-                <h3 class="mb-3" style="color: #f7b955;">Stage chez Xpilab : agence digitale</h3>
-                <p style="color: var(--automne-texte-doux);">
-                  (entreprise individuelle) J'ai dans le cadre de ma formation effectué deux stages. Ces 2 stages ont été réalisé au même endroit,chez Xpilab situé à Brunoy , dans une agence digitale dont les activités peincipale étaient, le développement web, Stratégie marketing & Communication digitale , création de contenu our les petites et moyennes entreprises (PME) françaises, ainsi que les associations désirant faire la transition numérique.
-                </p>
-
-                <div class="row g-3 my-3">
-                  <div class="col-12 col-md-6">
-                    <div class="carte-capture">
-                      <img src="images/stage2_1.png" alt="stage2_1">
-                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                    </div>
-                  </div>
-                  <div class="col-12 col-md-6">
-                    <div class="carte-capture">
-                      <img src="images/a21.png" alt="a21">
-                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="text-center my-4">
-                  <h4 style="color: #f7b955;">Voici l'application en vidéo</h4>
-                  <div class="ratio ratio-16x9 mt-2 rounded-3 overflow-hidden">
-                    <iframe src="https://youtube.com/embed/XagQPgUHlHM" title="video site demo" allowfullscreen></iframe>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <a
+              href="mailto:sandrine.devaradja@exemple.fr"
+              class="text-xs text-inkMuted hover:text-ink underline underline-offset-4 transition-colors"
+            >
+              sandrine.devaradja@exemple.fr
+            </a>
           </div>
-
-          <!-- Projet 3 -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="fiche-automne d-flex flex-column h-100">
-              <div class="bandeau-projet">
-                <img src="images/gsb.png" alt="AP 1 GSB Frais">
-              </div>
-              <div class="p-4 d-flex flex-column flex-grow-1">
-                <h5 class="fw-bold mb-1">AP 1</h5>
-                <p class="small mb-4" style="color: var(--automne-texte-doux);">GSB Frais</p>
-                <button type="button" class="btn bouton-automne mt-auto w-100" data-bs-toggle="offcanvas" data-bs-target="#infoProjet3"
-                  aria-controls="infoProjet3">En savoir plus</button>
-              </div>
-            </div>
-
-            <div class="offcanvas offcanvas-end w-100" tabindex="-1" id="infoProjet3" aria-labelledby="titelProjet3" style="max-width: 960px;">
-              <div class="offcanvas-header border-bottom" style="border-color: var(--automne-bord) !important;">
-                <h5 class="offcanvas-title fw-bold" id="titelProjet3">AP 1</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-              </div>
-              <div class="offcanvas-body p-4">
-                <div class="mb-3">
-                  <div class="carte-capture">
-                    <img src="images/ap1.jpg" alt="ap1">
-                    <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                  </div>
-                </div>
-                <div class="row g-3">
-                  <div class="col-12 col-md-6">
-                    <div class="carte-capture">
-                      <img src="images/AP_1.png" alt="AP_1">
-                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                    </div>
-                  </div>
-                  <div class="col-12 col-md-6">
-                    <div class="carte-capture">
-                      <img src="images/AP_2.png" alt="AP_2">
-                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                    </div>
-                  </div>
-                  <div class="col-12 col-md-6">
-                    <div class="carte-capture">
-                      <img src="images/AP_3.png" alt="AP_3">
-                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                    </div>
-                  </div>
-                  <div class="col-12 col-md-6">
-                    <div class="carte-capture">
-                      <img src="images/AP_4.png" alt="AP_4">
-                      <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Projet 4 -->
-          <div class="col-12 col-sm-6 col-lg-3">
-            <div class="fiche-automne d-flex flex-column h-100">
-              <div class="bandeau-projet">
-                <img src="images/gsb.png" alt="AP 2 GSB C# WPF">
-              </div>
-              <div class="p-4 d-flex flex-column flex-grow-1">
-                <h5 class="fw-bold mb-1">AP 2</h5>
-                <p class="small mb-4" style="color: var(--automne-texte-doux);">GSB C# WPF</p>
-                <button type="button" class="btn bouton-automne mt-auto w-100" data-bs-toggle="offcanvas" data-bs-target="#infoProjet4"
-                  aria-controls="infoProjet4">En savoir plus</button>
-              </div>
-            </div>
-
-            <div class="offcanvas offcanvas-end w-100" tabindex="-1" id="infoProjet4" aria-labelledby="titelProjet4" style="max-width: 960px;">
-              <div class="offcanvas-header border-bottom" style="border-color: var(--automne-bord) !important;">
-                <h5 class="offcanvas-title fw-bold" id="titelProjet4">AP 2</h5>
-                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-              </div>
-              <div class="offcanvas-body p-4">
-                <div class="d-flex flex-column gap-3">
-                  <div class="carte-capture">
-                    <img src="images/ap2_0.jpg" alt="ap2_0">
-                    <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                  </div>
-                  <div class="carte-capture">
-                    <img src="images/ap2_1.png" alt="ap2_1">
-                    <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                  </div>
-                  <div class="carte-capture">
-                    <img src="images/AP2_2.png" alt="AP2_2">
-                    <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact" class="py-5 section-chataigne">
-      <div class="container">
-        <span class="etiquette-automne mb-2">Contact</span>
-        <h2 class="h1 fw-bold mb-1">Contact</h2>
-        <p class="mb-4" style="color: var(--automne-texte-doux);">Discutons de votre projet</p>
-        <form action="mailto:sandrine.devaradja@exemple.fr" method="post" enctype="text/plain" class="p-4 fiche-automne">
-          <div class="mb-3">
-            <label for="nomContact" class="form-label">Nom</label>
-            <input type="text" class="form-control" id="nomContact" name="nom" placeholder="Votre nom" required>
-          </div>
-          <div class="mb-3">
-            <label for="emailContact" class="form-label">Email</label>
-            <input type="email" class="form-control" id="emailContact" name="email" placeholder="votre@email.com" required>
-          </div>
-          <div class="mb-3">
-            <label for="messageContact" class="form-label">Message</label>
-            <textarea class="form-control" id="messageContact" name="message" rows="4" placeholder="Votre message..." required></textarea>
-          </div>
-          <button type="submit" class="btn bouton-automne">Envoyer</button>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="py-4 text-center pied-automne">
-    <div class="container">
-      <p class="mb-0">© 2026 Sandrine Devaradja - Portfolio</p>
+  <!-- =====================================================================
+       PIED DE PAGE
+       ===================================================================== -->
+  <footer class="py-8 border-t border-borderLight bg-pure text-center">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <p class="text-xs text-inkMuted tracking-wide">
+        © 2026 Sandrine Devaradja - Portfolio
+      </p>
     </div>
   </footer>
 
-  <!-- Modale d'agrandissement au clic sur une capture -->
-  <div class="modal fade" id="modalAgrandirImage" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title fw-bold" id="titreImageAgrandi">Aperçu</h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fermer"></button>
+  <!-- =====================================================================
+       TIROIRS LATÉRAUX (OFFCANVAS CHIC) POUR LES 4 PROJETS
+       ===================================================================== -->
+
+  <!-- Tiroir Projet 1 : Stage 1 -->
+  <div
+    id="infoProjet1"
+    class="project-drawer fixed inset-0 z-50 hidden justify-end bg-ink/35 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titelProjet1"
+  >
+    <div class="drawer-panel w-full max-w-4xl bg-pure h-full shadow-2xl border-l border-borderLight flex flex-col overflow-hidden">
+      <div class="px-6 sm:px-8 py-5 border-b border-borderLight bg-offwhite flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-champagne font-semibold block">Détail du projet</span>
+          <h3 id="titelProjet1" class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">Stage 1</h3>
         </div>
-        <div class="modal-body text-center">
-          <img id="imageAgrandiSrc" src="" alt="" class="img-fluid rounded-3" style="max-height: 75vh;">
+        <button
+          type="button"
+          data-close-drawer
+          class="w-10 h-10 rounded-full bg-pure hover:bg-champagneSoft border border-borderLight text-ink flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Fermer"
+        >
+          <i class="bi bi-x-lg text-sm"></i>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm sm:text-base text-inkMuted leading-relaxed">
+        <h4 class="font-editorial text-2xl sm:text-3xl text-champagne font-semibold">
+          Stage chez Xpilab : agence digitale
+        </h4>
+
+        <p>
+          (entreprise individuelle) J'ai dans le cadre de ma formation effectué deux stages. Ces 2 stages ont été réalisé au même endroit,chez Xpilab situé à Brunoy , dans une agence digitale dont les activités peincipale étaient, le développement web, Stratégie marketing &amp; Communication digitale , création de contenu our les petites et moyennes entreprises (PME) françaises, ainsi que les associations désirant faire la transition numérique.
+        </p>
+
+        <p>
+          Mon projet lors de ce premier stage était de développer un site vitrine responsive : cad qui consiste à rendre un site web accessible et adaptable à tous les devices : tablettes, smartphones, ... pour cela j'ai utilisé le langage html/css puis j'ai dû faire de la veille sur les différentes technologies à utilisées, notemment: bootstrap(est un framework CSS qui organise et gère la mise en page d'un site web) , les media queries(il est utilisé pour modifier l'affichage d'une page web selon la hauteur et la largeur de l'écran utilisé )et les breakpoint: (Un breakpoint (ou point de rupture) se réfère à la taille imposée par la fenêtre de rendu du navigateur qui fera varier proportionnellement le rendu visuel du site web affiché. Par exemple sur un PC moderne, vous aurez une zone d affichage du navigateur de 1 400 pixels de large.). J'ai dû cherché une fonctionnalité, qui devait rendre plus agréable la présentation des sites démos aux client. Pour cela j'ai choisi d'intégrer une fonctionnalité qui permet de scroller le site demo par le client.
+        </p>
+
+        <!-- Vidéo YouTube intégrée -->
+        <div class="aspect-video w-full rounded-2xl overflow-hidden border border-borderLight bg-offwhite shadow-subtle">
+          <iframe
+            src="https://youtube.com/embed/9ZwYZ9OzBns"
+            title="video site demo"
+            class="w-full h-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="rounded-2xl bg-offwhite border border-borderLight p-5 sm:p-6 space-y-3">
+          <p class="font-semibold text-ink">
+            J'ai commencé mon stage, en faisant d'abord de la veille sur Gitlab:
+          </p>
+          <ul class="space-y-2.5 list-disc pl-5 text-sm text-inkMuted">
+            <li>Fonctionnement de base de Git : Comprendre les concepts fondamentaux de Git, tels que les dépôts (repositories), les commits, les branches, les fusions (merges), etc.</li>
+            <li>Installation et configuration de Git : Apprendre à installer Git sur votre système et à le configurer selon vos besoins, notamment en configurant votre nom d'utilisateur, votre adresse e-mail, etc.</li>
+            <li>Utilisation de Git en ligne de commande : Se familiariser avec les commandes Git les plus couramment utilisées, telles que git init, git clone, git add, git commit, git push, git pull, git merge, etc.</li>
+            <li>Gestion des branches : Comprendre l'importance des branches dans Git et comment les utiliser efficacement pour travailler sur des fonctionnalités isolées, des correctifs de bogues, etc.</li>
+            <li>J'ai également utilisé la plateforme Notion , c'est un espace de travail , une plateforme qui permet d'organiser les tâches à faire au quotidien pour les différents membres d'une équipe, c'est comme une sorte de checklist des tâches de tous les jours,et ça permet aussi de partager des notes et tout type de documents.(un carte par membre, ils retrouvent les tâches à faires de chaque jour et check les tâches réaliser au fur et à mesure de l'accomplissement).Permet d'avoir une meilleur organisation et gestion du temps.</li>
+          </ul>
+        </div>
+
+        <!-- Galerie d'images cliquables -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="carte-capture flex flex-col">
+            <div class="aspect-video overflow-hidden">
+              <img src="images/git1.png" alt="git1" data-fallback-label="Capture GitLab 1" data-fallback-sub="images/git1.png" />
+            </div>
+            <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+          </div>
+
+          <div class="carte-capture flex flex-col">
+            <div class="aspect-video overflow-hidden">
+              <img src="images/git2.png" alt="git2" data-fallback-label="Capture GitLab 2" data-fallback-sub="images/git2.png" />
+            </div>
+            <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="carte-capture flex flex-col">
+            <div class="aspect-video overflow-hidden">
+              <img src="images/28ec04.png" alt="Notion" data-fallback-label="Organisation Notion" data-fallback-sub="images/28ec04.png" />
+            </div>
+            <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+          </div>
+
+          <div class="carte-capture flex flex-col">
+            <div class="aspect-video overflow-hidden">
+              <img src="images/ap1_ 9.png" alt="serveur 1" data-fallback-label="Configuration Serveur 1" data-fallback-sub="images/ap1_ 9.png" />
+            </div>
+            <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+          </div>
+
+          <div class="carte-capture flex flex-col">
+            <div class="aspect-video overflow-hidden">
+              <img src="images/ap1_10.png" alt="serveur 2" data-fallback-label="Configuration Serveur 2" data-fallback-sub="images/ap1_10.png" />
+            </div>
+            <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-    crossorigin="anonymous"></script>
+  <!-- Tiroir Projet 2 : Stage 2 -->
+  <div
+    id="infoProjet2"
+    class="project-drawer fixed inset-0 z-50 hidden justify-end bg-ink/35 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titelProjet2"
+  >
+    <div class="drawer-panel w-full max-w-4xl bg-pure h-full shadow-2xl border-l border-borderLight flex flex-col overflow-hidden">
+      <div class="px-6 sm:px-8 py-5 border-b border-borderLight bg-offwhite flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-lavender font-semibold block">Détail du projet</span>
+          <h3 id="titelProjet2" class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">Stage 2</h3>
+        </div>
+        <button
+          type="button"
+          data-close-drawer
+          class="w-10 h-10 rounded-full bg-pure hover:bg-lavenderSoft border border-borderLight text-ink flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Fermer"
+        >
+          <i class="bi bi-x-lg text-sm"></i>
+        </button>
+      </div>
 
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-6 text-sm sm:text-base text-inkMuted leading-relaxed">
+        <h4 class="font-editorial text-2xl sm:text-3xl text-champagne font-semibold">
+          Stage chez Xpilab : agence digitale
+        </h4>
+
+        <p>
+          (entreprise individuelle) J'ai dans le cadre de ma formation effectué deux stages. Ces 2 stages ont été réalisé au même endroit,chez Xpilab situé à Brunoy , dans une agence digitale dont les activités peincipale étaient, le développement web, Stratégie marketing &amp; Communication digitale , création de contenu our les petites et moyennes entreprises (PME) françaises, ainsi que les associations désirant faire la transition numérique.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="carte-capture flex flex-col">
+            <div class="aspect-video overflow-hidden">
+              <img src="images/stage2_1.png" alt="stage2_1" data-fallback-label="Interface Stage 2 (1)" data-fallback-sub="images/stage2_1.png" />
+            </div>
+            <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+          </div>
+
+          <div class="carte-capture flex flex-col">
+            <div class="aspect-video overflow-hidden">
+              <img src="images/a21.png" alt="a21" data-fallback-label="Interface Stage 2 (2)" data-fallback-sub="images/a21.png" />
+            </div>
+            <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+          </div>
+        </div>
+
+        <div class="text-center space-y-3 pt-2">
+          <h5 class="font-editorial text-2xl text-champagne font-semibold">
+            Voici l'application en vidéo
+          </h5>
+          <div class="aspect-video w-full rounded-2xl overflow-hidden border border-borderLight bg-offwhite shadow-subtle">
+            <iframe
+              src="https://youtube.com/embed/XagQPgUHlHM"
+              title="video site demo"
+              class="w-full h-full"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiroir Projet 3 : AP 1 -->
+  <div
+    id="infoProjet3"
+    class="project-drawer fixed inset-0 z-50 hidden justify-end bg-ink/35 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titelProjet3"
+  >
+    <div class="drawer-panel w-full max-w-4xl bg-pure h-full shadow-2xl border-l border-borderLight flex flex-col overflow-hidden">
+      <div class="px-6 sm:px-8 py-5 border-b border-borderLight bg-offwhite flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-sage font-semibold block">GSB Frais</span>
+          <h3 id="titelProjet3" class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">AP 1</h3>
+        </div>
+        <button
+          type="button"
+          data-close-drawer
+          class="w-10 h-10 rounded-full bg-pure hover:bg-sageSoft border border-borderLight text-ink flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Fermer"
+        >
+          <i class="bi bi-x-lg text-sm"></i>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div class="carte-capture flex flex-col">
+          <div class="aspect-video overflow-hidden">
+            <img src="images/ap1.jpg" alt="ap1" data-fallback-label="GSB Frais — Vue d'ensemble" data-fallback-sub="images/ap1.jpg" />
+          </div>
+          <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="carte-capture flex flex-col">
+            <div class="aspect-video overflow-hidden">
+              <img src="images/AP_1.png" alt="AP_1" data-fallback-label="GSB Frais — Écran 1" data-fallback-sub="images/AP_1.png" />
+            </div>
+            <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+          </div>
+
+          <div class="carte-capture flex flex-col">
+            <div class="aspect-video overflow-hidden">
+              <img src="images/AP_2.png" alt="AP_2" data-fallback-label="GSB Frais — Écran 2" data-fallback-sub="images/AP_2.png" />
+            </div>
+            <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+          </div>
+
+          <div class="carte-capture flex flex-col">
+            <div class="aspect-video overflow-hidden">
+              <img src="images/AP_3.png" alt="AP_3" data-fallback-label="GSB Frais — Écran 3" data-fallback-sub="images/AP_3.png" />
+            </div>
+            <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+          </div>
+
+          <div class="carte-capture flex flex-col">
+            <div class="aspect-video overflow-hidden">
+              <img src="images/AP_4.png" alt="AP_4" data-fallback-label="GSB Frais — Écran 4" data-fallback-sub="images/AP_4.png" />
+            </div>
+            <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tiroir Projet 4 : AP 2 -->
+  <div
+    id="infoProjet4"
+    class="project-drawer fixed inset-0 z-50 hidden justify-end bg-ink/35 backdrop-blur-xs"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titelProjet4"
+  >
+    <div class="drawer-panel w-full max-w-4xl bg-pure h-full shadow-2xl border-l border-borderLight flex flex-col overflow-hidden">
+      <div class="px-6 sm:px-8 py-5 border-b border-borderLight bg-offwhite flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-roseNude font-semibold block">GSB C# WPF</span>
+          <h3 id="titelProjet4" class="font-editorial text-2xl sm:text-3xl font-semibold text-ink">AP 2</h3>
+        </div>
+        <button
+          type="button"
+          data-close-drawer
+          class="w-10 h-10 rounded-full bg-pure hover:bg-roseSoft border border-borderLight text-ink flex items-center justify-center transition-colors cursor-pointer"
+          aria-label="Fermer"
+        >
+          <i class="bi bi-x-lg text-sm"></i>
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div class="carte-capture flex flex-col">
+          <div class="aspect-video overflow-hidden">
+            <img src="images/ap2_0.jpg" alt="ap2_0" data-fallback-label="GSB C# WPF — Vue 0" data-fallback-sub="images/ap2_0.jpg" />
+          </div>
+          <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+        </div>
+
+        <div class="carte-capture flex flex-col">
+          <div class="aspect-video overflow-hidden">
+            <img src="images/ap2_1.png" alt="ap2_1" data-fallback-label="GSB C# WPF — Vue 1" data-fallback-sub="images/ap2_1.png" />
+          </div>
+          <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+        </div>
+
+        <div class="carte-capture flex flex-col">
+          <div class="aspect-video overflow-hidden">
+            <img src="images/AP2_2.png" alt="AP2_2" data-fallback-label="GSB C# WPF — Vue 2" data-fallback-sub="images/AP2_2.png" />
+          </div>
+          <div class="legende-zoom"><i class="bi bi-arrows-fullscreen"></i> Cliquer pour agrandir</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LIGHTBOX PLEIN ÉCRAN (AGRANDISSEMENT AU CLIC SUR CHAQUE IMAGE)
+       ===================================================================== -->
+  <div
+    id="imageLightbox"
+    class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-8 bg-ink/80 backdrop-blur-sm"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Aperçu agrandi de l'image"
+  >
+    <button
+      id="closeLightboxBtn"
+      type="button"
+      class="absolute top-5 right-5 w-11 h-11 rounded-full bg-pure text-ink hover:bg-champagneSoft flex items-center justify-center shadow-lg transition-transform hover:scale-105 cursor-pointer"
+      aria-label="Fermer l'image agrandie"
+    >
+      <i class="bi bi-x-lg text-base"></i>
+    </button>
+
+    <div class="lightbox-content max-w-5xl w-full flex flex-col items-center gap-3">
+      <div class="rounded-2xl overflow-hidden bg-pure p-2 shadow-2xl max-h-[80vh] flex items-center justify-center">
+        <img
+          id="lightboxImg"
+          src=""
+          alt=""
+          class="max-h-[76vh] w-auto max-w-full object-contain rounded-xl"
+        />
+      </div>
+      <p id="lightboxCaption" class="px-4 py-1.5 rounded-full bg-pure/95 text-ink text-xs font-medium tracking-wide"></p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SCRIPT INTERACTIF AUTONOME
+       ===================================================================== -->
   <script>
     (function () {
-      const modalEl = document.getElementById('modalAgrandirImage');
-      const modalInstance = new bootstrap.Modal(modalEl);
-      const imgTarget = document.getElementById('imageAgrandiSrc');
-      const titleTarget = document.getElementById('titreImageAgrandi');
+      'use strict';
 
-      document.querySelectorAll('.carte-capture').forEach((carte) => {
-        carte.addEventListener('click', function () {
-          const img = this.querySelector('img');
-          if (!img) return;
-          imgTarget.src = img.src;
-          imgTarget.alt = img.alt;
-          titleTarget.textContent = img.alt || 'Aperçu du projet';
-          modalInstance.show();
+      let lastFocusedElement = null;
+
+      // =========================================================================
+      // 1. Gestion élégante des images locales (Fallback SVG si absentes en aperçu)
+      // =========================================================================
+      function createPastelPlaceholderDataUri(title, subtitle) {
+        const safeTitle = String(title || 'Aperçu du projet').replace(/[<>&'"]/g, '');
+        const safeSub = String(subtitle || '').replace(/[<>&'"]/g, '');
+        const svg = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#F5E1E2"/>
+                <stop offset="50%" stop-color="#F2E8D5"/>
+                <stop offset="100%" stop-color="#E6E0F8"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="500" fill="url(#g)"/>
+            <rect x="36" y="36" width="728" height="428" rx="24" fill="#FFFFFF" fill-opacity="0.72" stroke="#ECE8E1" stroke-width="2"/>
+            <text x="400" y="238" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#1E1D1B">${safeTitle}</text>
+            <text x="400" y="278" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#635F5A">${safeSub}</text>
+          </svg>
+        `.trim();
+        return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+      }
+
+      function setupImageFallbacks() {
+        document.querySelectorAll('img[data-fallback-label]').forEach((img) => {
+          img.addEventListener(
+            'error',
+            function () {
+              const label = img.getAttribute('data-fallback-label') || img.alt || 'Illustration';
+              const sub = img.getAttribute('data-fallback-sub') || '';
+              img.src = createPastelPlaceholderDataUri(label, sub);
+            },
+            { once: true }
+          );
+        });
+      }
+
+      // =========================================================================
+      // 2. Navigation Mobile
+      // =========================================================================
+      function setupMobileMenu() {
+        const btn = document.getElementById('mobileMenuBtn');
+        const menu = document.getElementById('mobileMenu');
+        const iconOpen = document.getElementById('iconOpen');
+        const iconClose = document.getElementById('iconClose');
+
+        if (!btn || !menu) return;
+
+        function setOpen(open) {
+          menu.classList.toggle('hidden', !open);
+          btn.setAttribute('aria-expanded', String(open));
+          iconOpen.classList.toggle('hidden', open);
+          iconClose.classList.toggle('hidden', !open);
+        }
+
+        btn.addEventListener('click', () => {
+          const currentlyOpen = !menu.classList.contains('hidden');
+          setOpen(!currentlyOpen);
+        });
+
+        menu.querySelectorAll('.mobile-link').forEach((link) => {
+          link.addEventListener('click', () => setOpen(false));
+        });
+      }
+
+      // =========================================================================
+      // 3. Onglets d'Expertise (Langages / Outils, Frameworks & SQL)
+      // =========================================================================
+      function setupExpertiseTabs() {
+        const tabButtons = document.querySelectorAll('.expertise-tab-btn');
+        const tabPanels = document.querySelectorAll('.expertise-tab-panel');
+
+        tabButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('aria-controls');
+
+            tabButtons.forEach((b) => {
+              const isSelected = b === btn;
+              b.setAttribute('aria-selected', String(isSelected));
+              if (isSelected) {
+                b.classList.add('bg-ink', 'text-pure');
+                b.classList.remove('text-inkMuted', 'hover:text-ink');
+              } else {
+                b.classList.remove('bg-ink', 'text-pure');
+                b.classList.add('text-inkMuted', 'hover:text-ink');
+              }
+            });
+
+            tabPanels.forEach((panel) => {
+              panel.classList.toggle('hidden', panel.id !== targetId);
+            });
+          });
+        });
+      }
+
+      // =========================================================================
+      // 4. Tiroirs Latéraux des Projets (Offcanvas)
+      // =========================================================================
+      function openDrawer(drawerId) {
+        const drawer = document.getElementById(drawerId);
+        if (!drawer) return;
+
+        lastFocusedElement = document.activeElement;
+        drawer.classList.remove('hidden');
+        drawer.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+
+        const closeBtn = drawer.querySelector('[data-close-drawer]');
+        if (closeBtn) closeBtn.focus();
+      }
+
+      function closeAllDrawers() {
+        let closedAny = false;
+        document.querySelectorAll('.project-drawer').forEach((drawer) => {
+          if (!drawer.classList.contains('hidden')) {
+            drawer.classList.add('hidden');
+            drawer.classList.remove('flex');
+            closedAny = true;
+          }
+        });
+
+        if (closedAny) {
+          document.body.style.overflow = '';
+          if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+          }
+        }
+      }
+
+      function setupProjectDrawers() {
+        document.querySelectorAll('[data-open-drawer]').forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            const targetId = trigger.getAttribute('data-open-drawer');
+            openDrawer(targetId);
+          });
+        });
+
+        document.querySelectorAll('[data-close-drawer]').forEach((closeBtn) => {
+          closeBtn.addEventListener('click', closeAllDrawers);
+        });
+
+        document.querySelectorAll('.project-drawer').forEach((drawer) => {
+          drawer.addEventListener('click', (e) => {
+            if (e.target === drawer) {
+              closeAllDrawers();
+            }
+          });
+        });
+      }
+
+      // =========================================================================
+      // 5. Lightbox Plein Écran pour chaque capture cliquable
+      // =========================================================================
+      function openLightbox(imgSrc, captionText) {
+        const lightbox = document.getElementById('imageLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxCaption = document.getElementById('lightboxCaption');
+
+        if (!lightbox || !lightboxImg) return;
+
+        lightboxImg.src = imgSrc;
+        lightboxImg.alt = captionText || 'Capture agrandie';
+        if (lightboxCaption) {
+          lightboxCaption.textContent = captionText || '';
+          lightboxCaption.classList.toggle('hidden', !captionText);
+        }
+
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+        document.getElementById('closeLightboxBtn').focus();
+      }
+
+      function closeLightbox() {
+        const lightbox = document.getElementById('imageLightbox');
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+
+        lightbox.classList.add('hidden');
+        lightbox.classList.remove('flex');
+      }
+
+      function setupImageLightbox() {
+        const lightbox = document.getElementById('imageLightbox');
+        const closeBtn = document.getElementById('closeLightboxBtn');
+
+        document.querySelectorAll('.carte-capture').forEach((card) => {
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+
+          const triggerZoom = () => {
+            const img = card.querySelector('img');
+            if (!img) return;
+            const label = img.getAttribute('data-fallback-label') || img.alt || '';
+            openLightbox(img.currentSrc || img.src, label);
+          };
+
+          card.addEventListener('click', triggerZoom);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              triggerZoom();
+            }
+          });
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+        if (lightbox) {
+          lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) closeLightbox();
+          });
+        }
+      }
+
+      // =========================================================================
+      // 6. Révélation douce au défilement & Touche Échap
+      // =========================================================================
+      function setupScrollReveal() {
+        const items = document.querySelectorAll('.reveal-item');
+        if (!('IntersectionObserver' in window)) {
+          items.forEach((el) => el.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -20px 0px' }
+        );
+
+        items.forEach((el) => observer.observe(el));
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        setupImageFallbacks();
+        setupMobileMenu();
+        setupExpertiseTabs();
+        setupProjectDrawers();
+        setupImageLightbox();
+        setupScrollReveal();
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            const lightbox = document.getElementById('imageLightbox');
+            if (lightbox && !lightbox.classList.contains('hidden')) {
+              closeLightbox();
+            } else {
+              closeAllDrawers();
+            }
+          }
         });
       });
     })();
   </script>
 </body>
-
 </html>
